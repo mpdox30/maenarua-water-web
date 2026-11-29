@@ -115,7 +115,7 @@ body.show-ui .ctl{opacity:1}
   <main id="stage">
     <!-- ฉากอ่างเก็บน้ำรายอ่างถูกสร้างด้วย JS (renderRes) -->
     <!-- 2 ผังน้ำ -->
-    <section class="scene" data-n="ผังน้ำ"><h1>ผังน้ำตำบลแม่นาเรือ<small>เส้นประสว่าง = ทิศทางน้ำไหลบนคลองหลัก</small></h1>
+    <section class="scene" data-n="ผังน้ำ" data-net="1"><h1>ผังน้ำตำบลแม่นาเรือ<small>เส้นประสว่าง = ทิศทางน้ำไหลบนคลองหลัก</small></h1>
       <div class="dgm"><div id="cy"></div><div class="dleg" id="dleg"></div><div class="dleg2" id="dleg2"></div></div></section>
     <!-- 3 ฝนย้อนหลังรายวัน -->
     <section class="scene" data-n="ฝนย้อนหลังรายวัน"><h1>ฝนย้อนหลังรายวัน<small id="s3sub"></small></h1><div class="chips" id="s3chips"></div>
@@ -191,7 +191,7 @@ var EN=!!(window.TVT&&window.TVT.en), YO=EN?0:543;
 var MO=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'], DN=EN?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 function fd(iso,short){var m=/(\d{4})-(\d\d)-(\d\d)/.exec(iso||'');if(!m)return '—';return +m[3]+' '+MO[m[2]-1]+(short?'':' '+(+m[1]+YO))}
 function fmt(n){return n==null||isNaN(n)?'—':Math.round(n).toLocaleString(EN?'en-US':'th-TH')}
-var ST={critical:{l:'เตือนภัยระดับสูง',c:'#ef4444'},warning:{l:'เฝ้าระวัง',c:'#f97316'},medium:{l:'ปานกลาง',c:'#eab308'},safe:{l:'ปลอดภัย',c:'#22c55e'},unknown:{l:'ไม่มีข้อมูล',c:'#94a3b8'}};
+var ST={critical:{l:EN?'High warning':'เตือนภัยระดับสูง',c:'#ef4444'},warning:{l:'เฝ้าระวัง',c:'#f97316'},medium:{l:'ปานกลาง',c:'#eab308'},safe:{l:'ปลอดภัย',c:'#22c55e'},unknown:{l:'ไม่มีข้อมูล',c:'#94a3b8'}};
 function stat(p){return p==null?'unknown':p<20?'critical':p<40?'warning':p<60?'medium':'safe'}
 function J(p){return fetch(p+(p.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
 
@@ -340,8 +340,9 @@ function cyStyle(){var F="'IBM Plex Sans Thai','Sarabun',sans-serif",FS=17,TB={'
   {selector:'edge.flowline',style:{width:9,'line-color':'#e3f4ff','line-style':'dashed','line-dash-pattern':[9,15],'line-cap':'round','target-arrow-shape':'none',label:'',events:'no',opacity:.95,'z-index':20}}];}
 function cyInit(){
   if(cy||!D.net||!window.cytoscape)return;
-  var els=D.net.nodes.map(function(r){return{data:{id:r.node_key,label:r.label||'',type:r.node_type||undefined,rotation:r.rotation||0,dir:r.dir||'h',sourceRef:r.source_ref||''},position:{x:r.pos_x,y:r.pos_y}}})
-    .concat((D.net.edges||[]).map(function(r){var d={id:r.edge_key,source:r.source_node_key,target:r.target_node_key,label:r.label||'',type:r.edge_type||undefined};if(r.engine_straight)d.engineStraight=true;if(r.engine_bend){d.engineBend=true;d.segDist=r.seg_dist;d.segWeight=r.seg_weight}return{data:d}}));
+  var T_=function(s){return(EN&&window.TVT)?window.TVT.tr(s):s};
+  var els=D.net.nodes.map(function(r){return{data:{id:r.node_key,label:T_(r.label||''),type:r.node_type||undefined,rotation:r.rotation||0,dir:r.dir||'h',sourceRef:r.source_ref||''},position:{x:r.pos_x,y:r.pos_y}}})
+    .concat((D.net.edges||[]).map(function(r){var d={id:r.edge_key,source:r.source_node_key,target:r.target_node_key,label:T_(r.label||''),type:r.edge_type||undefined};if(r.engine_straight)d.engineStraight=true;if(r.engine_bend){d.engineBend=true;d.segDist=r.seg_dist;d.segWeight=r.seg_weight}return{data:d}}));
   (function(){var xs=D.net.nodes.map(function(r){return r.pos_x}),ys=D.net.nodes.map(function(r){return r.pos_y});if(!xs.length)return;
     var x1=Math.max.apply(null,xs),y1=Math.min.apply(null,ys),y2=Math.max.apply(null,ys),w=Math.max(90,(x1-Math.min.apply(null,xs))*.06),h=y2-y1+80;
     els.unshift({data:{id:'__kwan',label:(window.TVT?window.TVT.tr('กว๊านพะเยา\n(ปลายทางของน้ำทุกสาย)'):'กว๊านพะเยา\n(ปลายทางของน้ำทุกสาย)'),type:'kwan_band',w:w,h:h,rotation:0},position:{x:x1+40+w/2,y:(y1+y2)/2},selectable:false,grabbable:false})})();
@@ -382,7 +383,7 @@ function s3(){
 
 /* ---------- ฉาก 4: ระดับน้ำกว๊านพะเยา ---------- */
 function s3k(){
-  var f=D.fl;if(!f)return;var fl=f.flags||{},col=fl.overall==='critical'?ST.critical.c:fl.overall==='watch'?ST.warning.c:ST.safe.c,lab=fl.overall==='critical'?'เตือนภัยระดับสูง':fl.overall==='watch'?'เฝ้าระวัง':'ปกติ';
+  var f=D.fl;if(!f)return;var fl=f.flags||{},col=fl.overall==='critical'?ST.critical.c:fl.overall==='watch'?ST.warning.c:ST.safe.c,lab=fl.overall==='critical'?(EN?'High warning':'เตือนภัยระดับสูง'):fl.overall==='watch'?'เฝ้าระวัง':'ปกติ';
   $('#s3ksub').textContent='ออกประมาณการ '+fd(f.base_date,true);
   var KF=f.kwan_forecast||[],kn0=f.kwan_now||{},dTr=(KF.length&&kn0.level!=null)?KF[KF.length-1].level-kn0.level:null,tr=dTr==null?0:dTr>.02?1:dTr<-.02?-1:0,tc=tr>0?'#f97316':tr<0?'#38bdf8':'#94a3b8',tl=dTr==null?'—':(tr>0?'เพิ่มขึ้น ▲ ':tr<0?'ลดลง ▼ ':'คงที่ ▬ ')+(dTr>=0?'+':'−')+Math.abs(dTr).toFixed(2)+' ม.';
   var kn=f.kwan_now||{},rf=(f.rain_forward||[]).reduce(function(a,r){return a+r.mm},0);
@@ -469,7 +470,7 @@ function enter(k){
   pos=((k%order.length)+order.length)%order.length;var idx=order[pos];
   scenes.forEach(function(s,i){s.classList.toggle('on',i===idx)});
   $$('#dots span').forEach(function(s,i){s.classList.toggle('on',i===pos)});
-  var isD=scenes[idx].getAttribute('data-n')==='ผังน้ำ';cyOn=isD;
+  var isD=scenes[idx].hasAttribute('data-net');cyOn=isD;
   if(isD){cyInit();setTimeout(cyFit,60);setTimeout(cyFit,500)}
   t0=performance.now();
 }
