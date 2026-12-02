@@ -1,6 +1,6 @@
 {
  "host": "colab",
- "finished_bkk": "2026-12-01T10:12:41+07:00",
+ "finished_bkk": "2026-12-02T09:13:59+07:00",
  "complete": true,
  "steps": {
   "wmb_daily_refresh": "ok",
@@ -16,6 +16,6 @@
   "candidate_imerg_fetch": "ok",
   "candidate_shadow": "ok"
  },
- "last_complete_bkk": "2026-12-01T10:12:41+07:00",
+ "last_complete_bkk": "2026-12-02T09:13:59+07:00",
  "last_complete_host": "colab"
 }
