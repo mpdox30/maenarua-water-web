@@ -10,759 +10,759 @@
     {
       "window_start": "2026-12-01T05:00:00",
       "window_end": "2026-12-01T11:00:00",
-      "q_in_6h_m3": 41484.1,
+      "q_in_6h_m3": 37729.3,
       "water_level_start_m": 489.876,
       "water_level_end_m": 489.841,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 46703.7,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T06:00:00",
       "window_end": "2026-12-01T12:00:00",
-      "q_in_6h_m3": 50504.3,
+      "q_in_6h_m3": 46749.5,
       "water_level_start_m": 489.882,
       "water_level_end_m": 489.88,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 46499.3,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T07:00:00",
       "window_end": "2026-12-01T13:00:00",
-      "q_in_6h_m3": 45967.5,
+      "q_in_6h_m3": 42212.7,
       "water_level_start_m": 489.876,
       "water_level_end_m": 489.861,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 45039.1,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T08:00:00",
       "window_end": "2026-12-01T14:00:00",
-      "q_in_6h_m3": 40240.7,
+      "q_in_6h_m3": 36485.9,
       "water_level_start_m": 489.869,
       "water_level_end_m": 489.84,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 42384.0,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T09:00:00",
       "window_end": "2026-12-01T15:00:00",
-      "q_in_6h_m3": 61746.1,
+      "q_in_6h_m3": 57991.3,
       "water_level_start_m": 489.848,
       "water_level_end_m": 489.88,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 45439.1,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T10:00:00",
       "window_end": "2026-12-01T16:00:00",
-      "q_in_6h_m3": 69073.4,
+      "q_in_6h_m3": 65318.6,
       "water_level_start_m": 489.834,
       "water_level_end_m": 489.88,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 49695.0,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T11:00:00",
       "window_end": "2026-12-01T17:00:00",
-      "q_in_6h_m3": 70390.5,
+      "q_in_6h_m3": 66635.7,
       "water_level_start_m": 489.841,
       "water_level_end_m": 489.887,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 54083.5,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T12:00:00",
       "window_end": "2026-12-01T18:00:00",
-      "q_in_6h_m3": 58810.3,
+      "q_in_6h_m3": 55055.5,
       "water_level_start_m": 489.88,
       "water_level_end_m": 489.887,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 54805.3,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T13:00:00",
       "window_end": "2026-12-01T19:00:00",
-      "q_in_6h_m3": 67550.8,
+      "q_in_6h_m3": 63796.0,
       "water_level_start_m": 489.861,
       "water_level_end_m": 489.887,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 57391.5,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T14:00:00",
       "window_end": "2026-12-01T20:00:00",
-      "q_in_6h_m3": 81992.5,
+      "q_in_6h_m3": 78237.7,
       "water_level_start_m": 489.84,
       "water_level_end_m": 489.894,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 62605.8,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T15:00:00",
       "window_end": "2026-12-01T21:00:00",
-      "q_in_6h_m3": 67332.6,
+      "q_in_6h_m3": 63577.8,
       "water_level_start_m": 489.88,
       "water_level_end_m": 489.887,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 63327.6,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T16:00:00",
       "window_end": "2026-12-01T22:00:00",
-      "q_in_6h_m3": 71874.5,
+      "q_in_6h_m3": 68119.7,
       "water_level_start_m": 489.88,
       "water_level_end_m": 489.894,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 64789.8,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T17:00:00",
       "window_end": "2026-12-01T23:00:00",
-      "q_in_6h_m3": 72615.0,
+      "q_in_6h_m3": 68860.2,
       "water_level_start_m": 489.887,
       "water_level_end_m": 489.894,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 65530.2,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T18:00:00",
       "window_end": "2026-12-02T00:00:00",
-      "q_in_6h_m3": 73355.4,
+      "q_in_6h_m3": 69600.6,
       "water_level_start_m": 489.887,
       "water_level_end_m": 489.894,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 66270.6,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T19:00:00",
       "window_end": "2026-12-02T01:00:00",
-      "q_in_6h_m3": 74202.8,
+      "q_in_6h_m3": 70448.0,
       "water_level_start_m": 489.887,
       "water_level_end_m": 489.895,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 67118.1,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T20:00:00",
       "window_end": "2026-12-02T02:00:00",
-      "q_in_6h_m3": 62998.6,
+      "q_in_6h_m3": 59243.8,
       "water_level_start_m": 489.894,
       "water_level_end_m": 489.875,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 65151.4,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T21:00:00",
       "window_end": "2026-12-02T03:00:00",
-      "q_in_6h_m3": 73083.5,
+      "q_in_6h_m3": 69328.7,
       "water_level_start_m": 489.887,
       "water_level_end_m": 489.895,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 65998.8,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T22:00:00",
       "window_end": "2026-12-02T04:00:00",
-      "q_in_6h_m3": 70003.9,
+      "q_in_6h_m3": 66249.1,
       "water_level_start_m": 489.894,
       "water_level_end_m": 489.894,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 65998.8,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-01T23:00:00",
       "window_end": "2026-12-02T05:00:00",
-      "q_in_6h_m3": 70003.9,
+      "q_in_6h_m3": 66249.1,
       "water_level_start_m": 489.894,
       "water_level_end_m": 489.894,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 65998.8,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T00:00:00",
       "window_end": "2026-12-02T06:00:00",
-      "q_in_6h_m3": 70111.0,
+      "q_in_6h_m3": 66356.2,
       "water_level_start_m": 489.894,
       "water_level_end_m": 489.895,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 66105.8,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T01:00:00",
       "window_end": "2026-12-02T07:00:00",
-      "q_in_6h_m3": 66288.6,
+      "q_in_6h_m3": 62533.8,
       "water_level_start_m": 489.895,
       "water_level_end_m": 489.888,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 65363.2,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T02:00:00",
       "window_end": "2026-12-02T08:00:00",
-      "q_in_6h_m3": 77492.6,
+      "q_in_6h_m3": 73737.8,
       "water_level_start_m": 489.875,
       "water_level_end_m": 489.894,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 67329.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T03:00:00",
       "window_end": "2026-12-02T09:00:00",
-      "q_in_6h_m3": 74958.2,
+      "q_in_6h_m3": 71203.4,
       "water_level_start_m": 489.895,
       "water_level_end_m": 489.9,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 67871.6,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T04:00:00",
       "window_end": "2026-12-02T10:00:00",
-      "q_in_6h_m3": 68056.6,
+      "q_in_6h_m3": 64301.8,
       "water_level_start_m": 489.894,
       "water_level_end_m": 489.887,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 67131.2,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T05:00:00",
       "window_end": "2026-12-02T11:00:00",
-      "q_in_6h_m3": 66594.3,
+      "q_in_6h_m3": 62839.5,
       "water_level_start_m": 489.894,
       "water_level_end_m": 489.88,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 65668.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T06:00:00",
       "window_end": "2026-12-02T12:00:00",
-      "q_in_6h_m3": 65025.1,
+      "q_in_6h_m3": 61270.3,
       "water_level_start_m": 489.895,
       "water_level_end_m": 489.88,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 64099.7,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T07:00:00",
       "window_end": "2026-12-02T13:00:00",
-      "q_in_6h_m3": 67278.0,
+      "q_in_6h_m3": 63523.2,
       "water_level_start_m": 489.888,
       "water_level_end_m": 489.88,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 63273.0,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T08:00:00",
       "window_end": "2026-12-02T14:00:00",
-      "q_in_6h_m3": 63353.9,
+      "q_in_6h_m3": 59599.1,
       "water_level_start_m": 489.894,
       "water_level_end_m": 489.886,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 62428.5,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T09:00:00",
       "window_end": "2026-12-02T15:00:00",
-      "q_in_6h_m3": 62490.4,
+      "q_in_6h_m3": 58735.6,
       "water_level_start_m": 489.9,
       "water_level_end_m": 489.892,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 61566.5,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T10:00:00",
       "window_end": "2026-12-02T16:00:00",
-      "q_in_6h_m3": 77540.5,
+      "q_in_6h_m3": 73785.7,
       "water_level_start_m": 489.887,
       "water_level_end_m": 489.912,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 64291.2,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T11:00:00",
       "window_end": "2026-12-02T17:00:00",
-      "q_in_6h_m3": 80987.0,
+      "q_in_6h_m3": 77232.2,
       "water_level_start_m": 489.88,
       "water_level_end_m": 489.912,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 67737.7,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T12:00:00",
       "window_end": "2026-12-02T18:00:00",
-      "q_in_6h_m3": 85235.4,
+      "q_in_6h_m3": 81480.6,
       "water_level_start_m": 489.88,
       "water_level_end_m": 489.919,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 71986.2,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T13:00:00",
       "window_end": "2026-12-02T19:00:00",
-      "q_in_6h_m3": 89483.8,
+      "q_in_6h_m3": 85729.0,
       "water_level_start_m": 489.88,
       "water_level_end_m": 489.919,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 76234.6,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T14:00:00",
       "window_end": "2026-12-02T20:00:00",
-      "q_in_6h_m3": 92540.1,
+      "q_in_6h_m3": 88785.3,
       "water_level_start_m": 489.886,
       "water_level_end_m": 489.914,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 79290.8,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T15:00:00",
       "window_end": "2026-12-02T21:00:00",
-      "q_in_6h_m3": 95660.8,
+      "q_in_6h_m3": 91906.0,
       "water_level_start_m": 489.892,
       "water_level_end_m": 489.92,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 82406.4,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T16:00:00",
       "window_end": "2026-12-02T22:00:00",
-      "q_in_6h_m3": 86639.3,
+      "q_in_6h_m3": 82884.5,
       "water_level_start_m": 489.912,
       "water_level_end_m": 489.914,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 82633.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T17:00:00",
       "window_end": "2026-12-02T23:00:00",
-      "q_in_6h_m3": 90642.0,
+      "q_in_6h_m3": 86887.2,
       "water_level_start_m": 489.912,
       "water_level_end_m": 489.92,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 83551.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T18:00:00",
       "window_end": "2026-12-03T00:00:00",
-      "q_in_6h_m3": 90758.1,
+      "q_in_6h_m3": 87003.3,
       "water_level_start_m": 489.919,
       "water_level_end_m": 489.92,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 83668.0,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T19:00:00",
       "window_end": "2026-12-03T01:00:00",
-      "q_in_6h_m3": 87099.0,
+      "q_in_6h_m3": 83344.2,
       "water_level_start_m": 489.919,
       "water_level_end_m": 489.914,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 83093.6,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T20:00:00",
       "window_end": "2026-12-03T02:00:00",
-      "q_in_6h_m3": 87099.0,
+      "q_in_6h_m3": 83344.2,
       "water_level_start_m": 489.914,
       "water_level_end_m": 489.914,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 83093.6,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T21:00:00",
       "window_end": "2026-12-03T03:00:00",
-      "q_in_6h_m3": 83323.9,
+      "q_in_6h_m3": 79569.1,
       "water_level_start_m": 489.92,
       "water_level_end_m": 489.914,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 82403.0,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T22:00:00",
       "window_end": "2026-12-03T04:00:00",
-      "q_in_6h_m3": 86408.4,
+      "q_in_6h_m3": 82653.6,
       "water_level_start_m": 489.914,
       "water_level_end_m": 489.914,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 82403.0,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-02T23:00:00",
       "window_end": "2026-12-03T05:00:00",
-      "q_in_6h_m3": 82633.3,
+      "q_in_6h_m3": 78878.5,
       "water_level_start_m": 489.92,
       "water_level_end_m": 489.914,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 81712.5,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T00:00:00",
       "window_end": "2026-12-03T06:00:00",
-      "q_in_6h_m3": 81942.8,
+      "q_in_6h_m3": 78188.0,
       "water_level_start_m": 489.92,
       "water_level_end_m": 489.914,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 81021.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T01:00:00",
       "window_end": "2026-12-03T07:00:00",
-      "q_in_6h_m3": 85027.3,
+      "q_in_6h_m3": 81272.5,
       "water_level_start_m": 489.914,
       "water_level_end_m": 489.914,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 81021.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T02:00:00",
       "window_end": "2026-12-03T08:00:00",
-      "q_in_6h_m3": 85027.3,
+      "q_in_6h_m3": 81272.5,
       "water_level_start_m": 489.914,
       "water_level_end_m": 489.914,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 81021.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T03:00:00",
       "window_end": "2026-12-03T09:00:00",
-      "q_in_6h_m3": 76544.0,
+      "q_in_6h_m3": 72789.2,
       "water_level_start_m": 489.914,
       "water_level_end_m": 489.893,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 78703.1,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T04:00:00",
       "window_end": "2026-12-03T10:00:00",
-      "q_in_6h_m3": 74871.7,
+      "q_in_6h_m3": 71116.9,
       "water_level_start_m": 489.914,
       "water_level_end_m": 489.899,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 77030.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T05:00:00",
       "window_end": "2026-12-03T11:00:00",
-      "q_in_6h_m3": 68118.0,
+      "q_in_6h_m3": 64363.2,
       "water_level_start_m": 489.914,
       "water_level_end_m": 489.88,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 73356.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T06:00:00",
       "window_end": "2026-12-03T12:00:00",
-      "q_in_6h_m3": 68772.7,
+      "q_in_6h_m3": 65017.9,
       "water_level_start_m": 489.914,
       "water_level_end_m": 489.892,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 70931.8,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T07:00:00",
       "window_end": "2026-12-03T13:00:00",
-      "q_in_6h_m3": 66992.0,
+      "q_in_6h_m3": 63237.2,
       "water_level_start_m": 489.914,
       "water_level_end_m": 489.898,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 69151.1,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T08:00:00",
       "window_end": "2026-12-03T14:00:00",
-      "q_in_6h_m3": 69060.6,
+      "q_in_6h_m3": 65305.8,
       "water_level_start_m": 489.914,
       "water_level_end_m": 489.905,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 68138.2,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T09:00:00",
       "window_end": "2026-12-03T15:00:00",
-      "q_in_6h_m3": 80285.8,
+      "q_in_6h_m3": 76531.0,
       "water_level_start_m": 489.893,
       "water_level_end_m": 489.911,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 70116.2,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T10:00:00",
       "window_end": "2026-12-03T16:00:00",
-      "q_in_6h_m3": 90116.9,
+      "q_in_6h_m3": 86362.1,
       "water_level_start_m": 489.899,
       "water_level_end_m": 489.931,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 73776.1,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T11:00:00",
       "window_end": "2026-12-03T17:00:00",
-      "q_in_6h_m3": 98858.1,
+      "q_in_6h_m3": 95103.3,
       "water_level_start_m": 489.88,
       "water_level_end_m": 489.931,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 79437.7,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T12:00:00",
       "window_end": "2026-12-03T18:00:00",
-      "q_in_6h_m3": 92606.9,
+      "q_in_6h_m3": 88852.1,
       "water_level_start_m": 489.892,
       "water_level_end_m": 489.919,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 82437.2,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T13:00:00",
       "window_end": "2026-12-03T19:00:00",
-      "q_in_6h_m3": 98865.5,
+      "q_in_6h_m3": 95110.7,
       "water_level_start_m": 489.898,
       "water_level_end_m": 489.926,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 85611.1,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T14:00:00",
       "window_end": "2026-12-03T20:00:00",
-      "q_in_6h_m3": 102111.3,
+      "q_in_6h_m3": 98356.5,
       "water_level_start_m": 489.905,
       "water_level_end_m": 489.933,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 88851.8,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T15:00:00",
       "window_end": "2026-12-03T21:00:00",
-      "q_in_6h_m3": 102325.1,
+      "q_in_6h_m3": 98570.3,
       "water_level_start_m": 489.911,
       "water_level_end_m": 489.939,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 92148.6,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T16:00:00",
       "window_end": "2026-12-03T22:00:00",
-      "q_in_6h_m3": 97122.6,
+      "q_in_6h_m3": 93367.8,
       "water_level_start_m": 489.931,
       "water_level_end_m": 489.939,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 93116.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T17:00:00",
       "window_end": "2026-12-03T23:00:00",
-      "q_in_6h_m3": 98090.9,
+      "q_in_6h_m3": 94336.1,
       "water_level_start_m": 489.931,
       "water_level_end_m": 489.939,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 94085.2,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T18:00:00",
       "window_end": "2026-12-04T00:00:00",
-      "q_in_6h_m3": 106643.2,
+      "q_in_6h_m3": 102888.4,
       "water_level_start_m": 489.919,
       "water_level_end_m": 489.939,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 96466.7,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T19:00:00",
       "window_end": "2026-12-04T01:00:00",
-      "q_in_6h_m3": 104393.3,
+      "q_in_6h_m3": 100638.5,
       "water_level_start_m": 489.926,
       "water_level_end_m": 489.933,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 97301.3,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T20:00:00",
       "window_end": "2026-12-04T02:00:00",
-      "q_in_6h_m3": 101307.0,
+      "q_in_6h_m3": 97552.2,
       "water_level_start_m": 489.933,
       "water_level_end_m": 489.933,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 97301.3,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T21:00:00",
       "window_end": "2026-12-04T03:00:00",
-      "q_in_6h_m3": 96657.7,
+      "q_in_6h_m3": 92902.9,
       "water_level_start_m": 489.939,
       "water_level_end_m": 489.926,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 95738.5,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T22:00:00",
       "window_end": "2026-12-04T04:00:00",
-      "q_in_6h_m3": 95213.1,
+      "q_in_6h_m3": 91458.3,
       "water_level_start_m": 489.939,
       "water_level_end_m": 489.927,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 94293.9,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-03T23:00:00",
       "window_end": "2026-12-04T05:00:00",
-      "q_in_6h_m3": 97571.4,
+      "q_in_6h_m3": 93816.6,
       "water_level_start_m": 489.939,
       "water_level_end_m": 489.933,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 93565.7,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-04T00:00:00",
       "window_end": "2026-12-04T06:00:00",
-      "q_in_6h_m3": 96843.2,
+      "q_in_6h_m3": 93088.4,
       "water_level_start_m": 489.939,
       "water_level_end_m": 489.933,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 92837.6,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-04T01:00:00",
       "window_end": "2026-12-04T07:00:00",
-      "q_in_6h_m3": 96843.2,
+      "q_in_6h_m3": 93088.4,
       "water_level_start_m": 489.933,
       "water_level_end_m": 489.933,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 92837.6,
       "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
     },
@@ -880,12 +880,12 @@
   "peak_window": {
     "window_start": "2026-12-03T18:00:00",
     "window_end": "2026-12-04T00:00:00",
-    "q_in_6h_m3": 106643.2,
+    "q_in_6h_m3": 102888.4,
     "water_level_start_m": 489.919,
     "water_level_end_m": 489.939,
     "rain_6h_mm": 0.0,
-    "release_6h_m3": 3754.8,
+    "release_6h_m3": 0.0,
     "spill_6h_m3": 96466.7,
-    "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+    "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
   }
 }
