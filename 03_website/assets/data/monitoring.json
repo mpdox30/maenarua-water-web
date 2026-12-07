@@ -14300,7 +14300,7 @@
       "name_th": "อ่างเก็บน้ำห้วยถ้ำ",
       "name_en": "Huai Tham Reservoir",
       "spillway_msl": 478.1,
-      "water_level": 478.64,
+      "water_level": 478.65,
       "rainfall_1h": 0.0,
       "temperature": 33.1,
       "humidity": 84.8,
@@ -14309,8 +14309,8 @@
       "measure_datetime": "2026-12-07T17:00:00",
       "storage_m3": 544682.1,
       "storage_max_m3": 495467.8,
-      "capacity_pct": 109.9,
-      "distance_to_spillway_m": 0.54,
+      "capacity_pct": 110.1,
+      "distance_to_spillway_m": 0.55,
       "history": [
         {
           "t": "2026-11-23T17:00:00",

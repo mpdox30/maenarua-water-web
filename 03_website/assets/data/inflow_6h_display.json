@@ -775,49 +775,49 @@
       "rain_6h_mm": 0.0,
       "release_6h_m3": 3754.8,
       "spill_6h_m3": 117830.3,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-07T03:00:00",
       "window_end": "2026-12-07T09:00:00",
-      "q_in_6h_m3": 117837.7,
+      "q_in_6h_m3": 114082.9,
       "water_level_start_m": 489.966,
       "water_level_end_m": 489.959,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 116923.0,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-07T04:00:00",
       "window_end": "2026-12-07T10:00:00",
-      "q_in_6h_m3": 115911.8,
+      "q_in_6h_m3": 112157.0,
       "water_level_start_m": 489.966,
       "water_level_end_m": 489.951,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 114997.1,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-07T05:00:00",
       "window_end": "2026-12-07T11:00:00",
-      "q_in_6h_m3": 113855.2,
+      "q_in_6h_m3": 110100.4,
       "water_level_start_m": 489.967,
       "water_level_end_m": 489.951,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 112940.5,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+      "release_note": "ไม่มีเหตุการณ์ปล่อยน้ำในหน้าต่างนี้ (O=0)"
     },
     {
       "window_start": "2026-12-07T06:00:00",
       "window_end": "2026-12-07T12:00:00",
-      "q_in_6h_m3": 112707.8,
+      "q_in_6h_m3": 108953.0,
       "water_level_start_m": 489.96,
       "water_level_end_m": 489.951,
       "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
+      "release_6h_m3": 0.0,
       "spill_6h_m3": 111793.1,
       "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
     },
