@@ -1081,7 +1081,7 @@ def check_new_sar_image(
     as_of_date: Optional[date] = None,
     gee_project: str = DEFAULT_GEE_PROJECT,
     marker_path: Path = SAR_LAST_CLASSIFIED_MARKER,
-    min_days_between_runs: int = 30,
+    min_days_between_runs: int = 15,  # 2026-12-08: ปรับจาก 30 -> 15 วัน (ผู้ใช้สั่ง)
 ) -> Optional[dict]:
     """
     เช็คว่าถึงรอบควรรัน crop classification ใหม่หรือยัง — ไม่ได้เช็คทีละภาพ SAR รายวัน (RF
