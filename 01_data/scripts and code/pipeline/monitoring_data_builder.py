@@ -63,23 +63,24 @@ FIELDS = ["water_level", "rainfall_1h", "temperature", "humidity", "pressure", "
 # station_code -> (name_th, name_en, spillway_msl, rating_curve_csv_filename, on_map)
 STATIONS = {
     "RES002": {"name_th": "อ่างเก็บน้ำแม่นาเรือ", "name_en": "Mae Na Rua Reservoir",
-               "spillway_msl": 489.54, "curve": "rating_curve_1cm.csv",
+               "spillway_msl": 489.545, "curve": "rating_curve_1cm.csv",  # 2026-12-09: ค่า Static ใหม่ (ไฟล์ 20261209_อัปเดตค่าระดับอ่างเก็บน้ำ จ.พะเยา)
                "area_display": "188.0 ไร่ (0.301 ตร.กม.)", "capacity_display": "1.625 ล้าน ลบ.ม."},
     "RES004": {"name_th": "อ่างเก็บน้ำวิทยาลัยเกษตร", "name_en": "Phayao C.A.T. Reservoir",
-               "spillway_msl": 457.07, "curve": "rating_curve_RES004.csv",
+               "spillway_msl": 457.174, "curve": "rating_curve_RES004.csv",  # เดิม 457.07
                "area_display": "35.4 ไร่ (0.057 ตร.กม.)", "capacity_display": "0.348 ล้าน ลบ.ม."},
     "RES005": {"name_th": "อ่างเก็บน้ำห้วยถ้ำ", "name_en": "Huai Tham Reservoir",
-               "spillway_msl": 478.10, "curve": "rating_curve_RES005.csv",
+               "spillway_msl": 478.562, "curve": "rating_curve_RES005.csv",  # เดิม 478.10
                "area_display": "54.9 ไร่ (0.088 ตร.กม.)", "capacity_display": "0.495 ล้าน ลบ.ม."},
     "RES006": {"name_th": "อ่างเก็บน้ำห้วยโซ้", "name_en": "Huai So Reservoir",
-               "spillway_msl": 508.10, "curve": "rating_curve_RES006.csv",
+               "spillway_msl": 508.796, "curve": "rating_curve_RES006.csv",  # เดิม 508.10
                "area_display": "21.4 ไร่ (0.034 ตร.กม.)", "capacity_display": "0.122 ล้าน ลบ.ม."},
 }
 
 # อ่างที่ไม่มีสถานีโทรมาตร (Tele_Code เป็นค่าว่างใน อ่างเก็บน้ำ.shp) -- โชว์ในตาราง static เฉยๆ
 RESERVOIR_NO_TELEMETRY = {
     "name_th": "อ่างเก็บน้ำห้วยจำตุ้ม", "name_en": "Huai Cham Tum Reservoir",
-    "spillway_msl": 497.50, "area_display": "38.2 ไร่ (0.061 ตร.กม.)", "capacity_display": "0.314 ล้าน ลบ.ม.",
+    "spillway_msl": 497.424,  # เดิม 497.50 (RES007)
+    "area_display": "38.2 ไร่ (0.061 ตร.กม.)", "capacity_display": "0.314 ล้าน ลบ.ม.",
 }
 
 CADENCE_TABLE = [
