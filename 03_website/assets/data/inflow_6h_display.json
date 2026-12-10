@@ -1,23 +1,12 @@
 {
-  "computed_at": "2026-12-10T07:25:30.181520",
-  "reference_now": "2026-12-10T07:25:15.719994",
+  "computed_at": "2026-12-10T08:25:25.668804",
+  "reference_now": "2026-12-10T08:25:13.381667",
   "target_reservoir": "อ่างเก็บน้ำแม่นาเรือ (Mae Na Rua Reservoir)",
   "method": "display-only water-balance estimate ที่ resolution 6 ชม. (สไลด์ทีละ 1 ชม. ย้อนหลัง 84 ชม.) reuse สูตร/ค่าคงที่ตรงจาก reservoir_water_balance.py (rating curve, spillway weir, evap/infiltration รายเดือน หาร 4) -- ไม่ใช่ค่าที่โมเดล พยากรณ์ CatBoost ใช้ ใช้แสดงผลเสริมบนเว็บเท่านั้น (ดู docstring หัวไฟล์ script นี้)",
   "lookback_hours": 84,
   "window_hours": 6,
   "n_windows_computed": 79,
   "windows": [
-    {
-      "window_start": "2026-12-06T19:00:00",
-      "window_end": "2026-12-07T01:00:00",
-      "q_in_6h_m3": 113056.1,
-      "water_level_start_m": 489.952,
-      "water_level_end_m": 489.939,
-      "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
-      "spill_6h_m3": 115228.0,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
-    },
     {
       "window_start": "2026-12-06T20:00:00",
       "window_end": "2026-12-07T02:00:00",
@@ -872,6 +861,17 @@
       "water_level_start_m": 489.732,
       "water_level_end_m": 489.733,
       "rain_6h_mm": 0.0,
+      "release_6h_m3": 3754.8,
+      "spill_6h_m3": 724.1,
+      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+    },
+    {
+      "window_start": "2026-12-10T02:00:00",
+      "window_end": "2026-12-10T08:00:00",
+      "q_in_6h_m3": 4665.4,
+      "water_level_start_m": 489.733,
+      "water_level_end_m": 489.733,
+      "rain_6h_mm": 0.2,
       "release_6h_m3": 3754.8,
       "spill_6h_m3": 724.1,
       "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
