@@ -586,7 +586,14 @@ def _fetch_chirps_weekly(
     # คืน DataFrame ว่างเปล่าเพราะไม่มีข้อมูลเลย ไม่ใช่เพราะช่วงวันที่ถูกข้าม) เพราะ
     # pd.DataFrame(columns=[...]) ว่างเปล่าจะมี dtype คอลัมน์ "date" เป็น object ไม่ใช่ datetime --
     # เรียก .dt.isocalendar() ด้านล่างจะ raise AttributeError ทันที ถ้าไม่กันไว้ตรงนี้
+    # 2026-12-10 แก้บั๊ก: tier ที่ดึงได้ 0 วัน (เช่น Prelim FTP ยังไม่มีไฟล์) คืน DataFrame ว่างที่คอลัมน์
+    # "date" เป็น dtype object — pandas เวอร์ชันใหม่ concat กับ datetime64 แล้วทำให้ทั้งคอลัมน์เป็น object
+    # -> .dt.isocalendar() ล้ม (AttributeError) -> CHIRPS ทั้งรอบล้ม -> P_eff/GIR สัปดาห์นี้หาย
+    # ทางแก้: ทิ้ง frame ว่างก่อน concat และแปลง date เป็น datetime64 เสมอหลัง concat
+    frames = [f for f in frames if f is not None and not f.empty]
     daily = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=["date", "precipitation", "data_type"])
+    if not daily.empty:
+        daily["date"] = pd.to_datetime(daily["date"])
     if daily.empty:
         empty_weekly = pd.DataFrame(columns=["year", "week", "P_mm_week", "n_days", "data_type"])
         empty_daily = pd.DataFrame(columns=["date", "precipitation", "data_type", "year", "week"])
