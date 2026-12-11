@@ -1,23 +1,12 @@
 {
-  "computed_at": "2026-12-11T22:25:18.537137",
-  "reference_now": "2026-12-11T22:25:16.482556",
+  "computed_at": "2026-12-11T23:25:18.834576",
+  "reference_now": "2026-12-11T23:25:17.044408",
   "target_reservoir": "อ่างเก็บน้ำแม่นาเรือ (Mae Na Rua Reservoir)",
   "method": "display-only water-balance estimate ที่ resolution 6 ชม. (สไลด์ทีละ 1 ชม. ย้อนหลัง 84 ชม.) reuse สูตร/ค่าคงที่ตรงจาก reservoir_water_balance.py (rating curve, spillway weir, evap/infiltration รายเดือน หาร 4) -- ไม่ใช่ค่าที่โมเดล พยากรณ์ CatBoost ใช้ ใช้แสดงผลเสริมบนเว็บเท่านั้น (ดู docstring หัวไฟล์ script นี้)",
   "lookback_hours": 84,
   "window_hours": 6,
   "n_windows_computed": 79,
   "windows": [
-    {
-      "window_start": "2026-12-08T10:00:00",
-      "window_end": "2026-12-08T16:00:00",
-      "q_in_6h_m3": 131315.0,
-      "water_level_start_m": 489.958,
-      "water_level_end_m": 489.984,
-      "rain_6h_mm": 0.0,
-      "release_6h_m3": 3754.8,
-      "spill_6h_m3": 118029.8,
-      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
-    },
     {
       "window_start": "2026-12-08T11:00:00",
       "window_end": "2026-12-08T17:00:00",
@@ -875,17 +864,28 @@
       "release_6h_m3": 3754.8,
       "spill_6h_m3": 1736.8,
       "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
+    },
+    {
+      "window_start": "2026-12-11T17:00:00",
+      "window_end": "2026-12-11T23:00:00",
+      "q_in_6h_m3": 0.0,
+      "water_level_start_m": 489.75,
+      "water_level_end_m": 489.725,
+      "rain_6h_mm": 0.0,
+      "release_6h_m3": 3754.8,
+      "spill_6h_m3": 1209.7,
+      "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
     }
   ],
   "peak_window": {
-    "window_start": "2026-12-08T10:00:00",
-    "window_end": "2026-12-08T16:00:00",
-    "q_in_6h_m3": 131315.0,
-    "water_level_start_m": 489.958,
-    "water_level_end_m": 489.984,
+    "window_start": "2026-12-08T11:00:00",
+    "window_end": "2026-12-08T17:00:00",
+    "q_in_6h_m3": 31895.7,
+    "water_level_start_m": 489.965,
+    "water_level_end_m": 489.737,
     "rain_6h_mm": 0.0,
     "release_6h_m3": 3754.8,
-    "spill_6h_m3": 118029.8,
+    "spill_6h_m3": 98499.1,
     "release_note": "event#13(6.0h@5572.8m3/d, ยังไม่ปิด); event#14(6.0h@9446.4m3/d, ยังไม่ปิด)"
   }
 }
