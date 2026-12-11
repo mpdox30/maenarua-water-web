@@ -69,8 +69,8 @@ STATIONS = {
                "spillway_msl": 457.174, "curve": "rating_curve_RES004.csv",  # เดิม 457.07
                "area_display": "35.4 ไร่ (0.057 ตร.กม.)", "capacity_display": "0.348 ล้าน ลบ.ม."},
     "RES005": {"name_th": "อ่างเก็บน้ำห้วยถ้ำ", "name_en": "Huai Tham Reservoir",
-               "spillway_msl": 478.562, "curve": "rating_curve_RES005.csv",  # เดิม 478.10
-               "area_display": "54.9 ไร่ (0.088 ตร.กม.)", "capacity_display": "0.495 ล้าน ลบ.ม."},
+               "spillway_msl": 478.562, "curve": "rating_curve_RES005.csv",  # เดิม 478.10 · rating curve ใหม่ 20261012_HuaiTham_1601327.xlsx (ความจุที่สัน 599,470 ลบ.ม.)
+               "area_display": "68.8 ไร่ (0.110 ตร.กม.)", "capacity_display": "0.599 ล้าน ลบ.ม."},
     "RES006": {"name_th": "อ่างเก็บน้ำห้วยโซ้", "name_en": "Huai So Reservoir",
                "spillway_msl": 508.796, "curve": "rating_curve_RES006.csv",  # เดิม 508.10
                "area_display": "21.4 ไร่ (0.034 ตร.กม.)", "capacity_display": "0.122 ล้าน ลบ.ม."},
