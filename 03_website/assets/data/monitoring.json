@@ -28588,8 +28588,8 @@
       "name_th": "อ่างเก็บน้ำวิทยาลัยเกษตร",
       "name_en": "Phayao C.A.T. Reservoir",
       "spillway_msl": 457.174,
-      "area_display": "35.4 ไร่ (0.057 ตร.กม.)",
-      "capacity_display": "0.348 ล้าน ลบ.ม.",
+      "area_display": "35.8 ไร่ (0.057 ตร.กม.)",
+      "capacity_display": "0.354 ล้าน ลบ.ม.",
       "on_map": true,
       "station_code": "RES004"
     },
@@ -28606,8 +28606,8 @@
       "name_th": "อ่างเก็บน้ำห้วยโซ้",
       "name_en": "Huai So Reservoir",
       "spillway_msl": 508.796,
-      "area_display": "21.4 ไร่ (0.034 ตร.กม.)",
-      "capacity_display": "0.122 ล้าน ลบ.ม.",
+      "area_display": "24.6 ไร่ (0.039 ตร.กม.)",
+      "capacity_display": "0.148 ล้าน ลบ.ม.",
       "on_map": true,
       "station_code": "RES006"
     },
@@ -28615,8 +28615,8 @@
       "name_th": "อ่างเก็บน้ำห้วยจำตุ้ม",
       "name_en": "Huai Cham Tum Reservoir",
       "spillway_msl": 497.424,
-      "area_display": "38.2 ไร่ (0.061 ตร.กม.)",
-      "capacity_display": "0.314 ล้าน ลบ.ม.",
+      "area_display": "38.0 ไร่ (0.061 ตร.กม.)",
+      "capacity_display": "0.309 ล้าน ลบ.ม.",
       "on_map": true,
       "station_code": null
     }

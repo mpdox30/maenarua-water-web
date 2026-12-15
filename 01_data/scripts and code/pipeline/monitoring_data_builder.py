@@ -67,20 +67,20 @@ STATIONS = {
                "area_display": "188.0 ไร่ (0.301 ตร.กม.)", "capacity_display": "1.625 ล้าน ลบ.ม."},
     "RES004": {"name_th": "อ่างเก็บน้ำวิทยาลัยเกษตร", "name_en": "Phayao C.A.T. Reservoir",
                "spillway_msl": 457.174, "curve": "rating_curve_RES004.csv",  # เดิม 457.07
-               "area_display": "35.4 ไร่ (0.057 ตร.กม.)", "capacity_display": "0.348 ล้าน ลบ.ม."},
+               "area_display": "35.8 ไร่ (0.057 ตร.กม.)", "capacity_display": "0.354 ล้าน ลบ.ม."},
     "RES005": {"name_th": "อ่างเก็บน้ำห้วยถ้ำ", "name_en": "Huai Tham Reservoir",
                "spillway_msl": 478.562, "curve": "rating_curve_RES005.csv",  # เดิม 478.10 · rating curve ใหม่ 20261012_HuaiTham_1601327.xlsx (ความจุที่สัน 599,470 ลบ.ม.)
                "area_display": "68.8 ไร่ (0.110 ตร.กม.)", "capacity_display": "0.599 ล้าน ลบ.ม."},
     "RES006": {"name_th": "อ่างเก็บน้ำห้วยโซ้", "name_en": "Huai So Reservoir",
                "spillway_msl": 508.796, "curve": "rating_curve_RES006.csv",  # เดิม 508.10
-               "area_display": "21.4 ไร่ (0.034 ตร.กม.)", "capacity_display": "0.122 ล้าน ลบ.ม."},
+               "area_display": "24.6 ไร่ (0.039 ตร.กม.)", "capacity_display": "0.148 ล้าน ลบ.ม."},
 }
 
 # อ่างที่ไม่มีสถานีโทรมาตร (Tele_Code เป็นค่าว่างใน อ่างเก็บน้ำ.shp) -- โชว์ในตาราง static เฉยๆ
 RESERVOIR_NO_TELEMETRY = {
     "name_th": "อ่างเก็บน้ำห้วยจำตุ้ม", "name_en": "Huai Cham Tum Reservoir",
     "spillway_msl": 497.424,  # เดิม 497.50 (RES007)
-    "area_display": "38.2 ไร่ (0.061 ตร.กม.)", "capacity_display": "0.314 ล้าน ลบ.ม.",
+    "area_display": "38.0 ไร่ (0.061 ตร.กม.)", "capacity_display": "0.309 ล้าน ลบ.ม.",
 }
 
 CADENCE_TABLE = [
