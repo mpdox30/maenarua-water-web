@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "สถานีโทรมาตร สสน. (API) ผ่าน Google Sheet wide_log (poll ทุก 10 นาที) + HII open data (tiservice.hii.or.th, รายชั่วโมงผ่าน QC, เดือนที่ปิดแล้ว) + 01_data/Reservoirs/reference (rating curve ต่ออ่าง)",
-    "updated": "2026-12-17T22:10:00",
+    "updated": "2026-12-17T23:00:00",
     "data_connected": true
   },
   "stations": [
@@ -12,11 +12,11 @@
       "spillway_msl": 489.545,
       "water_level": 489.37,
       "rainfall_1h": 0.0,
-      "temperature": 20.89,
-      "humidity": 91.71,
-      "pressure": 957.18,
+      "temperature": 21.07,
+      "humidity": 92.57,
+      "pressure": 957.01,
       "solar": 0.0,
-      "measure_datetime": "2026-12-17T22:10:00",
+      "measure_datetime": "2026-12-17T23:00:00",
       "storage_m3": 1574601.0,
       "storage_max_m3": 1626968.0,
       "capacity_pct": 96.8,
@@ -1364,6 +1364,10 @@
         },
         {
           "t": "2026-12-17T22:00:00",
+          "level": 489.37
+        },
+        {
+          "t": "2026-12-17T23:00:00",
           "level": 489.37
         }
       ],
@@ -7167,6 +7171,10 @@
         {
           "t": "2026-12-17T22:00:00",
           "rain_mm": 0.0
+        },
+        {
+          "t": "2026-12-17T23:00:00",
+          "rain_mm": 0.0
         }
       ]
     },
@@ -7177,11 +7185,11 @@
       "spillway_msl": 457.174,
       "water_level": 455.787,
       "rainfall_1h": 0.0,
-      "temperature": 20.96,
-      "humidity": 86.1,
-      "pressure": 961.0,
-      "solar": 0.2,
-      "measure_datetime": "2026-12-17T22:10:00",
+      "temperature": 20.8,
+      "humidity": 87.09,
+      "pressure": 960.88,
+      "solar": 0.1,
+      "measure_datetime": "2026-12-17T23:00:00",
       "storage_m3": 279293.5,
       "storage_max_m3": 353699.6,
       "capacity_pct": 79.0,
@@ -8530,6 +8538,10 @@
         {
           "t": "2026-12-17T22:00:00",
           "level": 455.793
+        },
+        {
+          "t": "2026-12-17T23:00:00",
+          "level": 455.787
         }
       ],
       "rainfall_hourly": [
@@ -14340,6 +14352,10 @@
         {
           "t": "2026-12-17T22:00:00",
           "rain_mm": 0.0
+        },
+        {
+          "t": "2026-12-17T23:00:00",
+          "rain_mm": 0.0
         }
       ]
     },
@@ -14350,20 +14366,16 @@
       "spillway_msl": 478.562,
       "water_level": 478.5,
       "rainfall_1h": 0.0,
-      "temperature": 21.7,
-      "humidity": 93.1,
-      "pressure": 957.9,
+      "temperature": 21.3,
+      "humidity": 95.5,
+      "pressure": 957.8,
       "solar": 0.2,
-      "measure_datetime": "2026-12-17T22:00:00",
+      "measure_datetime": "2026-12-17T23:00:00",
       "storage_m3": 592881.4,
       "storage_max_m3": 599690.3,
       "capacity_pct": 98.9,
       "distance_to_spillway_m": -0.062,
       "history": [
-        {
-          "t": "2026-12-03T22:00:00",
-          "level": 478.67
-        },
         {
           "t": "2026-12-03T22:30:00",
           "level": 478.67
@@ -15702,6 +15714,10 @@
         },
         {
           "t": "2026-12-17T22:00:00",
+          "level": 478.5
+        },
+        {
+          "t": "2026-12-17T23:00:00",
           "level": 478.5
         }
       ],
@@ -21517,6 +21533,10 @@
         {
           "t": "2026-12-17T22:00:00",
           "rain_mm": 0.0
+        },
+        {
+          "t": "2026-12-17T23:00:00",
+          "rain_mm": 0.0
         }
       ]
     },
@@ -21527,11 +21547,11 @@
       "spillway_msl": 508.796,
       "water_level": 508.186,
       "rainfall_1h": 0.0,
-      "temperature": 19.33,
-      "humidity": 97.51,
-      "pressure": 955.59,
+      "temperature": 19.19,
+      "humidity": 98.52,
+      "pressure": 955.4,
       "solar": 0.0,
-      "measure_datetime": "2026-12-17T22:10:00",
+      "measure_datetime": "2026-12-17T23:00:00",
       "storage_m3": 125412.2,
       "storage_max_m3": 147581.1,
       "capacity_pct": 85.0,
@@ -22879,6 +22899,10 @@
         },
         {
           "t": "2026-12-17T22:00:00",
+          "level": 508.186
+        },
+        {
+          "t": "2026-12-17T23:00:00",
           "level": 508.186
         }
       ],
@@ -28689,6 +28713,10 @@
         },
         {
           "t": "2026-12-17T22:00:00",
+          "rain_mm": 0.0
+        },
+        {
+          "t": "2026-12-17T23:00:00",
           "rain_mm": 0.0
         }
       ]
