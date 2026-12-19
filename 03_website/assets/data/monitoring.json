@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "สถานีโทรมาตร สสน. (API) ผ่าน Google Sheet wide_log (poll ทุก 10 นาที) + HII open data (tiservice.hii.or.th, รายชั่วโมงผ่าน QC, เดือนที่ปิดแล้ว) + 01_data/Reservoirs/reference (rating curve ต่ออ่าง)",
-    "updated": "2026-12-20T01:40:00",
+    "updated": "2026-12-20T02:40:00",
     "data_connected": true
   },
   "stations": [
@@ -10,22 +10,18 @@
       "name_th": "อ่างเก็บน้ำแม่นาเรือ",
       "name_en": "Mae Na Rua Reservoir",
       "spillway_msl": 489.545,
-      "water_level": 489.333,
+      "water_level": 489.338,
       "rainfall_1h": 0.0,
-      "temperature": 19.34,
-      "humidity": 96.47,
-      "pressure": 959.27,
+      "temperature": 19.82,
+      "humidity": 95.38,
+      "pressure": 958.95,
       "solar": 0.0,
-      "measure_datetime": "2026-12-20T01:40:00",
-      "storage_m3": 1563642.7,
+      "measure_datetime": "2026-12-20T02:40:00",
+      "storage_m3": 1565122.2,
       "storage_max_m3": 1626968.0,
-      "capacity_pct": 96.1,
-      "distance_to_spillway_m": -0.212,
+      "capacity_pct": 96.2,
+      "distance_to_spillway_m": -0.207,
       "history": [
-        {
-          "t": "2026-12-06T02:00:00",
-          "level": 489.946
-        },
         {
           "t": "2026-12-06T03:00:00",
           "level": 489.946
@@ -1364,6 +1360,10 @@
         },
         {
           "t": "2026-12-20T01:00:00",
+          "level": 489.333
+        },
+        {
+          "t": "2026-12-20T02:00:00",
           "level": 489.333
         }
       ],
@@ -7083,6 +7083,10 @@
         {
           "t": "2026-12-20T01:00:00",
           "rain_mm": 0.0
+        },
+        {
+          "t": "2026-12-20T02:00:00",
+          "rain_mm": 0.0
         }
       ]
     },
@@ -7093,20 +7097,16 @@
       "spillway_msl": 457.174,
       "water_level": 455.762,
       "rainfall_1h": 0.0,
-      "temperature": 19.09,
-      "humidity": 94.33,
-      "pressure": 963.25,
+      "temperature": 19.43,
+      "humidity": 93.52,
+      "pressure": 962.95,
       "solar": 0.1,
-      "measure_datetime": "2026-12-20T01:40:00",
+      "measure_datetime": "2026-12-20T02:40:00",
       "storage_m3": 278032.3,
       "storage_max_m3": 353699.6,
       "capacity_pct": 78.6,
       "distance_to_spillway_m": -1.412,
       "history": [
-        {
-          "t": "2026-12-06T02:00:00",
-          "level": 456.087
-        },
         {
           "t": "2026-12-06T03:00:00",
           "level": 456.087
@@ -8445,6 +8445,10 @@
         },
         {
           "t": "2026-12-20T01:00:00",
+          "level": 455.762
+        },
+        {
+          "t": "2026-12-20T02:00:00",
           "level": 455.762
         }
       ],
@@ -14172,6 +14176,10 @@
         {
           "t": "2026-12-20T01:00:00",
           "rain_mm": 0.0
+        },
+        {
+          "t": "2026-12-20T02:00:00",
+          "rain_mm": 0.0
         }
       ]
     },
@@ -14182,20 +14190,16 @@
       "spillway_msl": 478.562,
       "water_level": 478.49,
       "rainfall_1h": 0.0,
-      "temperature": 20.2,
-      "humidity": 96.5,
-      "pressure": 960.1,
+      "temperature": 20.4,
+      "humidity": 95.3,
+      "pressure": 959.9,
       "solar": 0.2,
-      "measure_datetime": "2026-12-20T01:30:00",
+      "measure_datetime": "2026-12-20T02:30:00",
       "storage_m3": 591787.1,
       "storage_max_m3": 599690.3,
       "capacity_pct": 98.7,
       "distance_to_spillway_m": -0.072,
       "history": [
-        {
-          "t": "2026-12-06T02:00:00",
-          "level": 478.66
-        },
         {
           "t": "2026-12-06T03:00:00",
           "level": 478.66
@@ -15530,6 +15534,10 @@
         },
         {
           "t": "2026-12-20T01:00:00",
+          "level": 478.49
+        },
+        {
+          "t": "2026-12-20T02:00:00",
           "level": 478.49
         }
       ],
@@ -21261,6 +21269,10 @@
         {
           "t": "2026-12-20T01:00:00",
           "rain_mm": 0.0
+        },
+        {
+          "t": "2026-12-20T02:00:00",
+          "rain_mm": 0.0
         }
       ]
     },
@@ -21269,22 +21281,18 @@
       "name_th": "อ่างเก็บน้ำห้วยโซ้",
       "name_en": "Huai So Reservoir",
       "spillway_msl": 508.796,
-      "water_level": 508.186,
+      "water_level": 508.192,
       "rainfall_1h": 0.0,
-      "temperature": 18.52,
-      "humidity": 98.5,
-      "pressure": 957.65,
+      "temperature": 18.94,
+      "humidity": 97.6,
+      "pressure": 957.45,
       "solar": 0.0,
-      "measure_datetime": "2026-12-20T01:40:00",
-      "storage_m3": 125412.2,
+      "measure_datetime": "2026-12-20T02:40:00",
+      "storage_m3": 125620.0,
       "storage_max_m3": 147581.1,
-      "capacity_pct": 85.0,
-      "distance_to_spillway_m": -0.61,
+      "capacity_pct": 85.1,
+      "distance_to_spillway_m": -0.604,
       "history": [
-        {
-          "t": "2026-12-06T02:00:00",
-          "level": 508.091
-        },
         {
           "t": "2026-12-06T03:00:00",
           "level": 508.091
@@ -22623,6 +22631,10 @@
         },
         {
           "t": "2026-12-20T01:00:00",
+          "level": 508.186
+        },
+        {
+          "t": "2026-12-20T02:00:00",
           "level": 508.186
         }
       ],
@@ -28349,6 +28361,10 @@
         },
         {
           "t": "2026-12-20T01:00:00",
+          "rain_mm": 0.0
+        },
+        {
+          "t": "2026-12-20T02:00:00",
           "rain_mm": 0.0
         }
       ]
