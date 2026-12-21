@@ -1,12 +1,12 @@
 {
  "host": "laptop",
- "finished_bkk": "2026-12-20T10:25:43+07:00",
- "complete": true,
+ "finished_bkk": "2026-12-21T09:45:00+07:00",
+ "complete": false,
  "steps": {
   "wmb_daily_refresh": "ok",
   "flood_daily_update": "ok",
   "data_pipeline": "ok",
-  "reservoir_ledger": "ok",
+  "reservoir_ledger": "fail",
   "sar": "ok"
  },
  "last_complete_bkk": "2026-12-20T10:25:43+07:00",
