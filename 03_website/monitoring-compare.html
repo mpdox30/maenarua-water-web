@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ทดสอบเทียบข้อมูลโทรมาตร: Supabase เทียบ monitoring.json</title>
+<style>
+  body{font-family:system-ui,"Noto Sans Thai",sans-serif;margin:0;padding:20px;background:#f6f8fa;color:#1f2937}
+  h1{font-size:20px;margin:0 0 4px} .sub{color:#6b7280;font-size:13px;margin-bottom:14px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-size:13px}
+  .pill{background:#fff;border:1px solid #d1d5db;border-radius:8px;padding:8px 12px}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:13px;margin-bottom:18px}
+  th,td{border:1px solid #e5e7eb;padding:6px 8px;text-align:right} th{background:#f3f4f6}
+  td:first-child,th:first-child{text-align:left} .ok{color:#047857} .warn{background:#fef3c7} .bad{background:#fee2e2}
+  button{padding:6px 14px;border-radius:6px;border:1px solid #9ca3af;background:#fff;cursor:pointer}
+  .note{font-size:12px;color:#6b7280;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>ทดสอบเทียบข้อมูลโทรมาตร: Supabase เทียบ monitoring.json</h1>
+<div class="sub">หน้าทดสอบภายใน (ไม่ลิงก์จากเมนู) ยังไม่กระทบหน้าที่ใช้งานจริง</div>
+<div class="bar">
+  <div class="pill">Supabase: <b id="s_upd">–</b> (<span id="s_age">–</span>)</div>
+  <div class="pill">monitoring.json: <b id="j_upd">–</b> (<span id="j_age">–</span>)</div>
+  <div class="pill">เวลาตอบ Supabase: <b id="s_ms">–</b></div>
+  <button id="re">โหลดใหม่</button>
+</div>
+<table id="t_now"><thead><tr><th>สถานี</th><th>ระดับ SB</th><th>ระดับ JSON</th><th>Δ ระดับ (ม.)</th><th>% ความจุ SB</th><th>% JSON</th><th>Δ %</th><th>ปริมาตร SB</th><th>ปริมาตร JSON</th></tr></thead><tbody></tbody></table>
+<table id="t_ser"><thead><tr><th>สถานี</th><th>จุดระดับ SB</th><th>จุดระดับ JSON</th><th>ระดับ: ชม. ที่ตรงกัน</th><th>ระดับต่างเกิน 0.01 ม.</th><th>จุดฝน SB</th><th>จุดฝน JSON</th><th>ฝน: ชม. ที่ตรงกัน</th><th>ฝนต่างเกิน 0.5 มม.</th></tr></thead><tbody></tbody></table>
+<div class="note">ผลต่างเล็กน้อยเป็นเรื่องปกติ: เวลาวัดล่าสุดอาจต่างกัน 1 รอบ (10 นาที) และฝนรายชั่วโมงของ builder ผสมกับคลังฝนทางการ สสน. สำหรับเดือนที่ปิดแล้ว</div>
+<script src="assets/uikit/supabase-monitoring.js"></script>
+<script>
+function $(i){return document.getElementById(i)}
+function f(v,d){return v==null?'–':Number(v).toFixed(d)}
+function cls(a,b,tol){if(a==null||b==null)return 'warn';return Math.abs(a-b)>tol?'bad':''}
+function mapBy(arr,key,val){var m={};(arr||[]).forEach(function(x){m[x[key]]=x[val]});return m}
+function cmpSeries(a,b,ka,tol){var A=mapBy(a,'t',ka),B=mapBy(b,'t',ka),n=0,d=0;
+  Object.keys(A).forEach(function(t){if(t in B){n++;if(Math.abs(A[t]-B[t])>tol)d++}});return {n:n,d:d}}
+function run(){
+  var t0=performance.now();
+  Promise.all([
+    SBMon.fromSupabase().then(function(j){$('s_ms').textContent=Math.round(performance.now()-t0)+' ms';return j}).catch(function(e){$('s_ms').textContent='ล้มเหลว: '+e.message;return null}),
+    SBMon.fromJson().catch(function(){return null})
+  ]).then(function(r){
+    var S=r[0],J=r[1];
+    if(S){$('s_upd').textContent=S.meta.updated;$('s_age').textContent=SBMon.ageHours(S.meta.updated).toFixed(1)+' ชม.ที่แล้ว'}
+    if(J){$('j_upd').textContent=J.meta.updated;$('j_age').textContent=SBMon.ageHours(J.meta.updated).toFixed(1)+' ชม.ที่แล้ว'}
+    var b1=document.querySelector('#t_now tbody'),b2=document.querySelector('#t_ser tbody');b1.innerHTML='';b2.innerHTML='';
+    if(!S||!J)return;
+    var jm={};J.stations.forEach(function(s){jm[s.station_code]=s});
+    S.stations.forEach(function(s){var j=jm[s.station_code]||{};
+      var dl=(s.water_level!=null&&j.water_level!=null)?s.water_level-j.water_level:null;
+      var dp=(s.capacity_pct!=null&&j.capacity_pct!=null)?s.capacity_pct-j.capacity_pct:null;
+      b1.insertAdjacentHTML('beforeend','<tr><td>'+s.station_code+' '+s.name_th+'</td><td>'+f(s.water_level,3)+'</td><td>'+f(j.water_level,3)+'</td><td class="'+cls(s.water_level,j.water_level,0.02)+'">'+f(dl,3)+'</td><td>'+f(s.capacity_pct,1)+'</td><td>'+f(j.capacity_pct,1)+'</td><td class="'+cls(s.capacity_pct,j.capacity_pct,0.5)+'">'+f(dp,1)+'</td><td>'+f(s.storage_m3,0)+'</td><td>'+f(j.storage_m3,0)+'</td></tr>');
+      var L=cmpSeries(s.history,j.history,'level',0.01),R=cmpSeries(s.rainfall_hourly,j.rainfall_hourly,'rain_mm',0.5);
+      b2.insertAdjacentHTML('beforeend','<tr><td>'+s.station_code+'</td><td>'+(s.history||[]).length+'</td><td>'+(j.history||[]).length+'</td><td>'+L.n+'</td><td class="'+(L.d?'bad':'ok')+'">'+L.d+'</td><td>'+(s.rainfall_hourly||[]).length+'</td><td>'+(j.rainfall_hourly||[]).length+'</td><td>'+R.n+'</td><td class="'+(R.d?'warn':'ok')+'">'+R.d+'</td></tr>');
+    });
+  });
+}
+$('re').onclick=run;run();
+</script>
+</body>
+</html>
