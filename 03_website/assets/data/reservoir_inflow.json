@@ -4,27 +4,27 @@
  "reservoirs": {
   "CAT": {
    "name_th": "อ่างเก็บน้ำวิทยาลัยเกษตร (C.A.T.)",
-   "storage_capacity_mcm": 0.3478,
+   "storage_capacity_mcm": 0.3537,
    "spillway_level_m": null
   },
   "HuayTham": {
    "name_th": "อ่างเก็บน้ำห้วยถ้ำ",
-   "storage_capacity_mcm": 0.4955,
+   "storage_capacity_mcm": 0.5995,
    "spillway_level_m": null
   },
   "ChamTum": {
    "name_th": "อ่างเก็บน้ำห้วยจำตุ้ม",
-   "storage_capacity_mcm": 0.314,
+   "storage_capacity_mcm": 0.3093,
    "spillway_level_m": null
   },
   "MaeNaRua": {
    "name_th": "อ่างเก็บน้ำแม่นาเรือ",
    "storage_capacity_mcm": 1.6255,
-   "spillway_level_m": 489.54
+   "spillway_level_m": 489.545
   },
   "So": {
    "name_th": "อ่างเก็บน้ำห้วยโซ้",
-   "storage_capacity_mcm": 0.119,
+   "storage_capacity_mcm": 0.1476,
    "spillway_level_m": null
   }
  },
@@ -7939,6 +7939,132 @@
    "CAT": 0.0,
    "ChamTum": 0.0,
    "total": 0.0
+  },
+  {
+   "date": "2026-12-07",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
+  },
+  {
+   "date": "2026-12-08",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
+  },
+  {
+   "date": "2026-12-09",
+   "MaeNaRua": 0.00061,
+   "HuayTham": 0.0001,
+   "So": 1e-05,
+   "CAT": 0.0,
+   "ChamTum": 5e-05,
+   "total": 0.00077
+  },
+  {
+   "date": "2026-12-10",
+   "MaeNaRua": 0.00061,
+   "HuayTham": 0.0001,
+   "So": 1e-05,
+   "CAT": 0.0,
+   "ChamTum": 5e-05,
+   "total": 0.00077
+  },
+  {
+   "date": "2026-12-11",
+   "MaeNaRua": 0.00061,
+   "HuayTham": 0.0001,
+   "So": 1e-05,
+   "CAT": 0.0,
+   "ChamTum": 5e-05,
+   "total": 0.00077
+  },
+  {
+   "date": "2026-12-12",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
+  },
+  {
+   "date": "2026-12-13",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
+  },
+  {
+   "date": "2026-12-14",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
+  },
+  {
+   "date": "2026-12-15",
+   "MaeNaRua": 0.01241,
+   "HuayTham": 0.00246,
+   "So": 0.00121,
+   "CAT": 0.00061,
+   "ChamTum": 0.001,
+   "total": 0.01769
+  },
+  {
+   "date": "2026-12-16",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
+  },
+  {
+   "date": "2026-12-17",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
+  },
+  {
+   "date": "2026-12-18",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
+  },
+  {
+   "date": "2026-12-19",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
+  },
+  {
+   "date": "2026-12-22",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
   }
  ],
  "weekly": [
@@ -9084,6 +9210,33 @@
    "CAT": 0.0,
    "ChamTum": 0.0,
    "total": 0.0
+  },
+  {
+   "date": "2026-12-13",
+   "MaeNaRua": 0.0018,
+   "HuayTham": 0.0003,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0002,
+   "total": 0.0023
+  },
+  {
+   "date": "2026-12-20",
+   "MaeNaRua": 0.0124,
+   "HuayTham": 0.0025,
+   "So": 0.0012,
+   "CAT": 0.0006,
+   "ChamTum": 0.001,
+   "total": 0.0177
+  },
+  {
+   "date": "2026-12-27",
+   "MaeNaRua": 0.0,
+   "HuayTham": 0.0,
+   "So": 0.0,
+   "CAT": 0.0,
+   "ChamTum": 0.0,
+   "total": 0.0
   }
  ],
  "monthly": [
@@ -9350,12 +9503,12 @@
   },
   {
    "date": "2026-12",
-   "MaeNaRua": 0.0,
-   "HuayTham": 0.0,
-   "So": 0.0,
-   "CAT": 0.0,
-   "ChamTum": 0.0,
-   "total": 0.0
+   "MaeNaRua": 0.014,
+   "HuayTham": 0.003,
+   "So": 0.001,
+   "CAT": 0.001,
+   "ChamTum": 0.001,
+   "total": 0.02
   }
  ]
 }
