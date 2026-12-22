@@ -71,7 +71,15 @@ const STATUS_TXT = { crit: 'เหนือสันสปิลเวย์', w
 
 /* =============== HERO SCENE =============== */
 const Y0 = 380, Y1 = 80;
-const G = { crest: CREST, E0: CREST - 2.045, E1: CREST + 1.455, max: D.max_level_seen, maxLabel: 'สูงสุดที่เคยบันทึก', crestWord: 'สันสปิลเวย์', damLabel: 'สันอ่าง (ภาพประกอบ)' };
+// ก้นอ่าง (ม.รทก.) = ระดับต่ำสุดของเส้นโค้งระดับ–ปริมาตร (01_data/Reservoirs/reference) → ความสูงน้ำในภาพเทียบความลึกจริงของอ่าง
+const FLOOR = { RES002: 482.80, RES004: 446.77, RES005: 467.70, RES006: 502.60, RES007: 484.19 };
+function sceneScale(code, crest, hs) { // E0/E1 = ช่วงแกนภาพ · top = ปลายบนของมาตรวัด · step = ระยะขีด
+  const lo = Math.min(...hs), hi = Math.max(...hs), fl = FLOOR[code];
+  if (fl == null || !(crest > fl)) return { E0: Math.min(crest - 2.045, lo - 0.3), E1: Math.max(crest + 1.455, hi + 0.4), top: Infinity, step: 0.5 };
+  const E0 = Math.min(fl, lo - 0.3), E1 = crest + (crest - E0) * 2 / 3, px = 300 / (E1 - E0);
+  return { E0, E1, top: Math.max(crest + 1.455, hi + 0.4), step: [0.5, 1, 2, 5].find(s => s * px >= 20) || 5 };
+}
+const G = { crest: CREST, ...sceneScale('RES002', CREST, R2.history.map(h => h.level).concat([R2.water_level])), max: D.max_level_seen, maxLabel: 'สูงสุดที่เคยบันทึก', crestWord: 'สันสปิลเวย์', damLabel: 'สันอ่าง (ภาพประกอบ)' };
 const yOf = e => Y0 - (e - G.E0) / (G.E1 - G.E0) * (Y0 - Y1);
 let Y_BASE = yOf(G.crest - 0.045);
 const prng = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -90,10 +98,12 @@ let scene = {};
 function buildScene() {
   Y_BASE = yOf(G.crest - 0.045);
   const yc = yOf(G.crest), yw = yOf(G.crest - 0.10), ym = yOf(G.max);
+  const ymT = ym <= yc ? Math.min(ym - 6, yc - 23) : Math.max(ym - 6, yw + 32); // กันป้ายซ้อนกับสันสปิลเวย์/เฝ้าระวัง
   const stars = Array.from({ length: 18 }, () => `<circle class="star" cx="${(prng() * 880 + 10).toFixed(0)}" cy="${(prng() * 150 + 8).toFixed(0)}" r="${(prng() * 1.4 + .6).toFixed(1)}" style="animation-delay:${(-prng() * 3).toFixed(1)}s"/>`).join('');
   const drops = Array.from({ length: 34 }, () => { const x = (prng() * 900).toFixed(0); return `<line class="drop" x1="${x}" y1="0" x2="${x - 5}" y2="15" style="animation-duration:${(.7 + prng() * .5).toFixed(2)}s;animation-delay:${(-prng() * 1.2).toFixed(2)}s"/>`; }).join('');
   const cloud = `<ellipse cx="0" cy="0" rx="46" ry="15"/><ellipse cx="-30" cy="6" rx="28" ry="11"/><ellipse cx="32" cy="7" rx="30" ry="11"/><ellipse cx="6" cy="-12" rx="26" ry="14"/>`;
-  let ticks = ''; for (let e = Math.ceil(G.E0 * 2) / 2; e <= G.E1 + 0.001; e += 0.5) { const y = yOf(e); ticks += `<line x1="352" x2="${e % 1 === 0 ? 368 : 362}" y1="${y}" y2="${y}" style="stroke:var(--faint)" stroke-width="1.5"/><text class="tick-lbl" x="346" y="${y + 4}" text-anchor="end">${e.toFixed(1)}</text>`; }
+  let ticks = ''; const eTop = Math.min(G.E1, G.top);
+  for (let e = Math.ceil(G.E0 / G.step) * G.step; e <= eTop + 0.001; e += G.step) { const y = yOf(e); ticks += `<line x1="352" x2="${e % 1 === 0 ? 368 : 362}" y1="${y}" y2="${y}" style="stroke:var(--faint)" stroke-width="1.5"/><text class="tick-lbl" x="346" y="${y + 4}" text-anchor="end">${e.toFixed(1)}</text>`; }
   $('#scene').innerHTML = `
 <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid slice" id="sceneSvg">
 <defs>
@@ -126,14 +136,14 @@ ${stars}
 <rect x="790" y="330" width="110" height="15" rx="6" style="fill:var(--water-1);opacity:.75"/>
 <text class="lbl s" x="522" y="108" text-anchor="middle">${G.damLabel}</text>
 <g>
+  <line x1="0" x2="330" y1="${ym}" y2="${ym}" style="stroke:var(--faint)" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/>
   <line x1="0" x2="700" y1="${yc}" y2="${yc}" style="stroke:var(--crit)" stroke-width="1.8" stroke-dasharray="9 6"/>
   <text class="lbl s" x="14" y="${yc - 6}">${G.crestWord} ${G.crest.toFixed(3)} ม.</text>
   <line x1="0" x2="700" y1="${yw}" y2="${yw}" style="stroke:var(--warn)" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
   <text class="lbl s" x="14" y="${yw + 15}">เฝ้าระวัง ${(G.crest - .1).toFixed(3)} ม.</text>
-  <line x1="0" x2="330" y1="${ym}" y2="${ym}" style="stroke:var(--faint)" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/>
-  <text class="lbl s" x="14" y="${ym - 6}" style="fill:var(--muted)">${G.maxLabel} ${G.max.toFixed(3)} ม.</text>
+  <text class="lbl s" x="14" y="${ymT}" style="fill:var(--muted)">${G.maxLabel} ${G.max.toFixed(3)} ม.</text>
 </g>
-<g id="gauge"><line x1="360" x2="360" y1="${Y1 - 6}" y2="${Y0 + 6}" style="stroke:var(--faint)" stroke-width="3" stroke-linecap="round"/>${ticks}
+<g id="gauge"><line x1="360" x2="360" y1="${yOf(eTop) - 6}" y2="${Y0 + 6}" style="stroke:var(--faint)" stroke-width="3" stroke-linecap="round"/>${ticks}
   <g class="lvl-tag" id="lvlTag" style="transform:translateY(${yOf(G.crest)}px)"><path d="M360,0 l12,-10 h62 a6,6 0 0 1 6,6 v8 a6,6 0 0 1 -6,6 h-62z" style="fill:var(--accent)"/><text id="lvlTagTxt" x="382" y="4.5" style="fill:var(--accent-ink,#fff);font:700 12.5px var(--font)">—</text></g>
 </g>
 <g id="rainG" style="pointer-events:none">${drops}</g>
@@ -565,7 +575,7 @@ const ic = k => `<span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke=
 const agoTxt = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t).getTime()) / 60000)); return m < 1 ? 'เมื่อสักครู่' : m < 60 ? `${m} นาทีที่แล้ว` : m < 2880 ? `${Math.round(m / 60)} ชม.ที่แล้ว` : `${Math.round(m / 1440)} วันที่แล้ว`; };
 function setStationScale() {
   const s = ST, crest = s === R2 ? CREST : s.spillway_msl, hs = s.history.map(h => h.level).concat([s.water_level]);
-  G.crest = crest; G.E0 = Math.min(crest - 2.045, Math.min(...hs) - 0.3); G.E1 = Math.max(crest + 1.455, Math.max(...hs) + 0.4);
+  G.crest = crest; Object.assign(G, sceneScale(s.station_code, crest, hs));
   G.max = s === R2 ? Math.max(D.max_level_seen, ...hs) : Math.max(...hs); G.maxLabel = s === R2 ? 'สูงสุดที่เคยบันทึก' : 'สูงสุดในช่วงข้อมูลที่มี';
   G.crestWord = 'สันสปิลเวย์'; G.damLabel = 'สันอ่าง (ภาพประกอบ)';
   if (s.isKwan) { G.max = D.kwan.bank_ronghai; G.maxLabel = 'ตลิ่งฝั่งร้องไห้'; G.crestWord = 'ตลิ่ง'; G.damLabel = 'ขอบตลิ่ง (ภาพประกอบ)'; G.E0 = Math.min(G.E0, G.max - 0.3); }

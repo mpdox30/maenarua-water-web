@@ -235,14 +235,18 @@ function rain24(st){var r=(st.rainfall_hourly||[]).slice(-24);return r.reduce(fu
 function sgn(v,d){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d==null?3:d)}
 function smooth(pts){if(pts.length<2)return '';var d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);for(var i=0;i<pts.length-1;i++){var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
   d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1)}return d}
+/* ก้นอ่าง (ม.รทก.) = ระดับต่ำสุดของเส้นโค้งระดับ–ปริมาตร — ให้ตรงกับ FLOOR ใน ukm.js */
+var FLOOR={RES002:482.80,RES004:446.77,RES005:467.70,RES006:502.60,RES007:484.19};
 function resScene(st){
   var id=st.station_code,crest=st.spillway_msl,hs=(st.history||[]).map(function(h){return h.level}).concat([st.water_level]),E0=Math.min(crest-2.045,Math.min.apply(null,hs)-.3),E1=Math.max(crest+1.455,Math.max.apply(null,hs)+.4),mxL=Math.max.apply(null,hs),
-    Y0=480,Y1=90,yOf=function(e){return Y0-(e-E0)/(E1-E0)*(Y0-Y1)},Yb=yOf(crest-.045),yc=yOf(crest),yw=yOf(crest-.10),ym=yOf(mxL),yl=yOf(st.water_level),over=st.water_level-crest,
+    Y0=480,Y1=90,eTop=E1,step=.5,fl=FLOOR[st.station_code];
+  if(fl!=null&&crest>fl){eTop=E1;E0=Math.min(fl,Math.min.apply(null,hs)-.3);E1=crest+(crest-E0)*2/3;step=[.5,1,2,5].filter(function(s){return s*(Y0-Y1)/(E1-E0)>=22})[0]||5}
+  var yOf=function(e){return Y0-(e-E0)/(E1-E0)*(Y0-Y1)},Yb=yOf(crest-.045),yc=yOf(crest),yw=yOf(crest-.10),ym=yOf(mxL),yl=yOf(st.water_level),over=st.water_level-crest,ymT=ym<=yc?Math.min(ym-6,yc-28):Math.max(ym-6,yw+37),
     seed=7,pr=function(){return (seed=(seed*16807)%2147483647)/2147483647};
   var stars='';for(var i=0;i<18;i++)stars+='<circle class="star" cx="'+(pr()*880+10).toFixed(0)+'" cy="'+(pr()*150+8).toFixed(0)+'" r="'+(pr()*1.4+.6).toFixed(1)+'" style="animation-delay:'+(-pr()*3).toFixed(1)+'s"/>';
   var drops='';for(i=0;i<34;i++){var x=(pr()*900).toFixed(0);drops+='<line class="drop" x1="'+x+'" y1="0" x2="'+(x-5)+'" y2="15" style="animation-duration:'+(.7+pr()*.5).toFixed(2)+'s;animation-delay:'+(-pr()*1.2).toFixed(2)+'s"/>'}
   var cloud='<ellipse cx="0" cy="0" rx="46" ry="15"/><ellipse cx="-30" cy="6" rx="28" ry="11"/><ellipse cx="32" cy="7" rx="30" ry="11"/><ellipse cx="6" cy="-12" rx="26" ry="14"/>';
-  var ticks='';for(var e=Math.ceil(E0*2)/2;e<=E1+.001;e+=.5){var y=yOf(e);ticks+='<line x1="352" x2="'+(e%1===0?368:362)+'" y1="'+y+'" y2="'+y+'" style="stroke:var(--faint)" stroke-width="1.5"/><text class="tick-lbl" x="346" y="'+(y+4)+'" text-anchor="end">'+e.toFixed(1)+'</text>'}
+  var ticks='';for(var e=Math.ceil(E0/step)*step;e<=Math.min(E1,eTop)+.001;e+=step){var y=yOf(e);ticks+='<line x1="352" x2="'+(e%1===0?368:362)+'" y1="'+y+'" y2="'+y+'" style="stroke:var(--faint)" stroke-width="1.5"/><text class="tick-lbl" x="346" y="'+(y+4)+'" text-anchor="end">'+e.toFixed(1)+'</text>'}
   var ph=phaseNow(),raining=(st.rainfall_hourly||[]).slice(-2).some(function(r){return r.rain_mm>0}),sp=over>.003,t=clampN(over*90,3,24);
   var svg='<svg viewBox="0 0 900 560" preserveAspectRatio="xMinYMid slice"><defs>'+
   '<linearGradient id="gSky'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-1)"/><stop offset="1" style="stop-color:var(--sky-2)"/></linearGradient>'+
@@ -264,10 +268,11 @@ function resScene(st){
   '<g><path d="'+(sp?'M700,'+(yc-t)+' L790,'+(330-t)+' L790,330 L700,'+yc+'Z':'')+'" style="fill:var(--water-1);opacity:.9"/><path class="foam" d="M706,'+(yc-3)+' L792,326"/><path class="foam" style="animation-delay:-.4s" d="M712,'+(yc-9)+' L796,321"/></g>'+
   '<rect x="790" y="330" width="110" height="15" rx="6" style="fill:var(--water-1);opacity:.75"/>'+
   '<text class="lbl s" x="522" y="108" text-anchor="middle">สันอ่าง (ภาพประกอบ)</text>'+
+  '<line x1="0" x2="330" y1="'+ym+'" y2="'+ym+'" style="stroke:var(--faint)" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/>'+
   '<line x1="0" x2="700" y1="'+yc+'" y2="'+yc+'" style="stroke:var(--crit)" stroke-width="2" stroke-dasharray="9 6"/><text class="lbl s" x="14" y="'+(yc-6)+'">สันสปิลเวย์ '+crest.toFixed(3)+' ม.</text>'+
   '<line x1="0" x2="700" y1="'+yw+'" y2="'+yw+'" style="stroke:var(--warn)" stroke-width="1.8" stroke-dasharray="2 6" stroke-linecap="round"/><text class="lbl s" x="14" y="'+(yw+17)+'">เฝ้าระวัง '+(crest-.1).toFixed(3)+' ม.</text>'+
-  '<line x1="0" x2="330" y1="'+ym+'" y2="'+ym+'" style="stroke:var(--faint)" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><text class="lbl s" x="14" y="'+Math.min(ym-6,yc-28)+'" style="fill:var(--muted)">สูงสุดในช่วงข้อมูลที่มี '+mxL.toFixed(3)+' ม.</text>'+
-  '<line x1="360" x2="360" y1="'+(Y1-6)+'" y2="'+(Y0+6)+'" style="stroke:var(--faint)" stroke-width="3" stroke-linecap="round"/>'+ticks+
+  '<text class="lbl s" x="14" y="'+ymT+'" style="fill:var(--muted)">สูงสุดในช่วงข้อมูลที่มี '+mxL.toFixed(3)+' ม.</text>'+
+  '<line x1="360" x2="360" y1="'+(yOf(Math.min(E1,eTop))-6)+'" y2="'+(Y0+6)+'" style="stroke:var(--faint)" stroke-width="3" stroke-linecap="round"/>'+ticks+
   '<g style="transform:translateY('+yl+'px)"><path d="M360,0 l12,-12 h72 a6,6 0 0 1 6,6 v12 a6,6 0 0 1 -6,6 h-72z" style="fill:var(--accent)"/><text x="384" y="5" style="fill:#fff;font-weight:700;font-size:16px;font-family:inherit">'+st.water_level.toFixed(3)+'</text></g>'+
   '<g class="'+(raining?'raining':'')+'" style="pointer-events:none">'+drops+'</g></svg>';
   return {svg:svg,cls:ph.cls+(sp?' spilling':'')+(raining?' raining':'')}
