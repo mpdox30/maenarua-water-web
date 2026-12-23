@@ -217,8 +217,8 @@ function start() {
   while (wrap.firstChild) c.appendChild(wrap.firstChild);
   card = document.getElementById('fftCard');
   ['fftCard', 'fftRadar'].forEach(function (id) { var e = document.getElementById(id); L.DomEvent.disableClickPropagation(e); L.DomEvent.disableScrollPropagation(e); });
-  document.getElementById('fftRp').onclick = function () { radarPlay(!radar.timer); };
-  document.getElementById('fftRs').oninput = function () { radarPlay(false); radarShow(+this.value); };
+  document.getElementById('fftRp').onclick = function () { if (radar) radarPlay(!radar.timer); };
+  document.getElementById('fftRs').oninput = function () { if (!radar) return; radarPlay(false); radarShow(+this.value); };
   M.on('click', onClick);
   var hm = /flow=(-?[\d.]+),(-?[\d.]+)/.exec(location.hash);
   if (hm) setTimeout(function () { try { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} M.setView([+hm[1], +hm[2]], 14); window.__ukFlow.run2d(+hm[1], +hm[2]); }, 1200);

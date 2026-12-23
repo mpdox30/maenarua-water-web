@@ -10,7 +10,7 @@ chirps_feature.py
 (Prelim FTP — ดูประวัติการแก้ไขด้านล่าง) แทนที่จะใช้วิธี download .tif.gz ทีละวันจาก
 data.chc.ucsb.edu ตรงๆ แบบที่ notebook เดิมใช้เป็น fallback (เปราะบางกว่ามาก: ต้องยิง request
 แยกทุกวัน, ไฟล์ 404/เปลี่ยน path บ่อย, ไม่มี retry — ตอนนี้ปรับให้ทนทานขึ้นด้วย ftplib + cache +
-retry-skip แทน ดู _fetch_chirps_prelim_from_ftp())
+retry-skip แทน ดู _fetch_chirps_prelim_from_https())
 
 ต่างจากต้นฉบับตรงที่:
   1. ใช้ Earth Engine Python API (`ee`) ดึงค่าฝนตรงที่พิกัด ต.แม่นาเรือ เป็นแหล่งหลัก (Final +
@@ -72,7 +72,7 @@ retry-skip แทน ดู _fetch_chirps_prelim_from_ftp())
     ยืนยันด้วยการ list ไดเรกทอรีจริงว่า lag จริง ~7 วัน (เร็วกว่า Final ~3 เท่า) และไฟล์เป็นรายวัน
     จริงอยู่แล้ว (ชื่อไฟล์ chirps-v3.0.prelim.YYYY.MM.DD.tif ต่อวัน ไม่ต้องแปลง pentad-to-daily แบบ
     Prelim เดิม) ไม่มี official GEE mirror สำหรับตัวนี้ จึงดึงด้วย ftplib (anonymous login) แล้วอ่าน
-    ค่าที่จุดด้วย rasterio แทน (ดู _fetch_chirps_prelim_from_ftp()) waterfall กลายเป็น 3 ชั้น:
+    ค่าที่จุดด้วย rasterio แทน (ดู _fetch_chirps_prelim_from_https()) waterfall กลายเป็น 3 ชั้น:
     Final (GEE) -> Prelim FTP (ใหม่, เร็วสุดจริง) -> Prelim เดิม (community, GEE, fallback สุดท้าย)
     data_type ที่เป็นไปได้เพิ่ม "prelim_ftp"
   - 2026-07-22 (รอบ 3 — rolling window): เพิ่ม _rolling_window_estimate() สำหรับกรณีสัปดาห์ปฏิทิน
@@ -92,6 +92,7 @@ retry-skip แทน ดู _fetch_chirps_prelim_from_ftp())
 from __future__ import annotations
 
 import logging
+import time
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -126,6 +127,15 @@ CHIRPS_FTP_HOST = "ftp.chc.ucsb.edu"
 CHIRPS_FTP_BASE = "/pub/org/chc/products/CHIRPS/v3.0"
 CHIRPS_PRELIM_FTP_SUBPATH = "daily/prelim/sat"
 CHIRPS_PRELIM_FTP_PREFIX = "chirps-v3.0.prelim"
+
+# 2026-12-23: FTP ด้านบนใช้ไม่ได้แล้ว -- ทุกโฟลเดอร์ใต้ CHIRPS_FTP_BASE ว่างเปล่า (โหลดไม่ได้ตั้งแต่หลัง 23 ต.ค. 2026)
+# ย้ายมาดึงผ่าน HTTPS ซึ่งเป็นช่องทางที่ CHC แนะนำ (github.com/chc-ucsb/chc-data-download)
+# กติกาเซิร์ฟเวอร์: ไม่เกิน ~1 คำขอ/วินาที ทีละไฟล์ ; เจอ 429/403 = ถูกจำกัด ต้องหยุดทันทีแล้วรอหลายชั่วโมง ห้ามยิงซ้ำ
+CHIRPS_PRELIM_HTTPS_BASE = "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat"
+CHIRPS_HTTPS_DELAY_S = 1.2
+CHIRPS_HTTPS_MAX_FILES_PER_CALL = 15  # ~12 MB/ไฟล์ ; ถ้าค้างหลายสิบวันให้ทยอยเติมวันละชุด (วันใหม่สุดก่อน)
+_chirps_https_missing: set = set()    # ไฟล์ที่เจอ 404 ในรอบนี้ (zone B ไม่ต้องถามซ้ำ)
+_chirps_https_blocked = False         # ถูก 429/403 ในรอบนี้ -> ไม่ยิงอีกจนกว่าจะรันรอบใหม่
 
 # CHIRPS_PRELIM_COLLECTION_ID: จาก Awesome GEE Community Catalog (ไม่ใช่ catalog ทางการของ Google)
 # เป็นข้อมูล pentad (ราย 5 วัน ไม่ใช่รายวัน) ล่าช้า <5 วัน — ตอนนี้ถูกลดบทบาทเป็น fallback ชั้น
@@ -317,105 +327,130 @@ def _fetch_chirps_daily_from_gee(
 
 
 # ---------------------------------------------------------------------------
-# 2026-07-22 (รอบ 2): CHIRPS v3 Preliminary ผ่าน FTP+rasterio
+# CHIRPS v3 Preliminary ผ่าน HTTPS+rasterio (2026-07-22 เดิมใช้ FTP ; 2026-12-23 ย้ายมา HTTPS)
 # ---------------------------------------------------------------------------
-def _fetch_chirps_prelim_from_ftp(
+def _pentad_published(d: date, today: date) -> bool:
+    """prelim ออก 2 วันหลังจบ pentad (วันที่ 2/7/12/17/22/27) -- ยังไม่ถึงกำหนดก็ไม่ต้องไปถามเซิร์ฟเวอร์"""
+    if d.day > 25:
+        end = (d.replace(day=1) + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+    else:
+        end = d.replace(day=(d.day - 1) // 5 * 5 + 5)
+    return end + timedelta(days=2) <= today
+
+
+def _fetch_chirps_prelim_from_https(
     start_date: date,
     end_date: date,
     lat: float = TARGET_LAT,
     lon: float = TARGET_LON,
-    ftp_host: str = CHIRPS_FTP_HOST,
-    ftp_base: str = CHIRPS_FTP_BASE,
-    ftp_subpath: str = CHIRPS_PRELIM_FTP_SUBPATH,
+    base_url: str = CHIRPS_PRELIM_HTTPS_BASE,
     filename_prefix: str = CHIRPS_PRELIM_FTP_PREFIX,
     cache_dir: Path = CHIRPS_FTP_CACHE_DIR,
+    max_files: int = CHIRPS_HTTPS_MAX_FILES_PER_CALL,
+    delay_s: float = CHIRPS_HTTPS_DELAY_S,
 ) -> pd.DataFrame:
     """
-    ดาวน์โหลดไฟล์ CHIRPS v3 รายวัน (.tif) ตรงจาก CHC FTP (ftp.chc.ucsb.edu, anonymous login —
-    ไม่ต้องมี credential ใดๆ) เฉพาะวันที่อยู่ในช่วง [start_date, end_date) แล้วอ่านค่าฝนที่จุดพิกัด
-    (lat, lon) ด้วย rasterio (จุดเดียว ไม่ใช่ zonal average — ตรงกับที่ _fetch_chirps_daily_from_gee()
-    ทำผ่าน getRegion(point, scale) อยู่แล้ว ดังนั้นรูปแบบผลลัพธ์ [date, precipitation] เหมือนกันทุก
-    ประการ ใช้แทนกันได้ในโครงสร้าง waterfall ของ _fetch_chirps_weekly())
-
-    ไม่ผ่าน Earth Engine เลย — ไม่ต้องมี GEE credentials/network สำหรับ tier นี้ (path นี้ใช้ ftplib
-    ธรรมดา) หมายเหตุ CRS: ไฟล์ CHIRPS เป็น GeoTIFF แบบ EPSG:4326 (lat/lon ตรงๆ ไม่ต้อง reproject)
-    ตามมาตรฐานของผลิตภัณฑ์นี้ — rasterio .sample() จึงรับพิกัด (lon, lat) ตรงๆ ได้เลย
-
-    ไฟล์ที่ยังไม่ publish บน FTP (เช่นวันที่อยู่ใน pentad ที่ยังไม่ปิดรอบ) จะเจอ error ตอน RETR —
-    ถือเป็นเรื่องปกติสำหรับวันล่าสุดที่ยังไม่ออก ข้ามวันนั้นไปเงียบๆ (ไม่ raise) เพื่อให้ waterfall
-    ชั้นถัดไป (Prelim เดิม/community) มีโอกาสเติมช่องว่างแทนถ้าจำเป็น
-
-    ไฟล์ที่ดาวน์โหลดสำเร็จแล้วจะถูก cache ไว้ที่ cache_dir ไม่โหลดซ้ำรอบถัดไป (skip-if-cached)
+    โหลด CHIRPS v3 Preliminary รายวัน (.tif) จาก CHC ผ่าน HTTPS (แทน FTP เดิม ดู comment ที่
+    CHIRPS_PRELIM_HTTPS_BASE) ช่วง [start_date, end_date) แล้วอ่านค่าฝนที่จุด (lat, lon) ด้วย rasterio
+    คืน DataFrame [date, precipitation] เหมือนเดิมทุกประการ -- วันที่โหลดไม่ได้จะถูกข้าม ให้ชั้นถัดไป
+    (Prelim community) เติมแทน ; ไฟล์ที่โหลดแล้ว cache ไว้ที่ cache_dir ไม่โหลดซ้ำ
     """
-    from ftplib import FTP, error_perm
-
+    global _chirps_https_blocked
     import rasterio
+    import requests
 
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
+    days = [d.date() for d in pd.date_range(start_date, end_date, freq="D", inclusive="left")]
+    today = date.today()
 
-    dates = pd.date_range(start_date, end_date, freq="D", inclusive="left")
+    def _name(d: date) -> str:
+        return f"{filename_prefix}.{d.year}.{d.month:02d}.{d.day:02d}.tif"
 
-    ftp: Optional[FTP] = None
-    n_downloaded = 0
-    n_cached = 0
-    n_unavailable = 0
-    records: list[dict] = []
+    wanted = [d for d in reversed(days) if _pentad_published(d, today)
+              and not (cache_dir / _name(d)).exists() and _name(d) not in _chirps_https_missing]
+    n_downloaded = n_404 = n_error = 0
+    first_error: Optional[str] = None
+    missing_pentads: set = set()
 
-    try:
-        for d in dates:
-            fname = f"{filename_prefix}.{d.year}.{d.month:02d}.{d.day:02d}.tif"
-            local_path = cache_dir / fname
-
-            if local_path.exists():
-                n_cached += 1
-            else:
-                if ftp is None:
-                    ftp = FTP(ftp_host, timeout=60)
-                    ftp.login()
-                    ftp.set_pasv(True)
-                remote_path = f"{ftp_base}/{ftp_subpath}/{d.year}/{fname}"
+    if wanted and not _chirps_https_blocked:
+        with requests.Session() as sess:
+            sess.headers["User-Agent"] = "maenaruea-water-pipeline/1.0 (daily CHIRPS v3 prelim update)"
+            n_requests = 0
+            for d in wanted:
+                if n_downloaded + n_error >= max_files:
+                    break
+                # ไฟล์ออกทีละ pentad: ถ้าวันหนึ่ง 404 ถือว่าทั้ง pentad ยังไม่ออก ไม่ต้องถามวันที่เหลือ (มักช้ากว่ากำหนด 1-2 วัน)
+                if (d.year, d.month, min((d.day - 1) // 5, 5)) in missing_pentads:
+                    continue
+                if n_requests:
+                    time.sleep(delay_s)
+                n_requests += 1
+                url = f"{base_url}/{d.year}/{_name(d)}"
+                part = cache_dir / (_name(d) + ".part")
                 try:
-                    with open(local_path, "wb") as f:
-                        ftp.retrbinary(f"RETR {remote_path}", f.write)
+                    with sess.get(url, stream=True, timeout=(30, 120)) as resp:
+                        if resp.status_code == 404:
+                            missing_pentads.add((d.year, d.month, min((d.day - 1) // 5, 5)))
+                            _chirps_https_missing.update(
+                                _name(x) for x in wanted
+                                if (x.year, x.month, min((x.day - 1) // 5, 5)) in missing_pentads)
+                            n_404 += 1
+                            continue
+                        if resp.status_code in (403, 429):
+                            _chirps_https_blocked = True
+                            logger.warning(
+                                "CHIRPS Prelim HTTPS: เซิร์ฟเวอร์จำกัดการเข้าถึง (HTTP %d) -- หยุดโหลดรอบนี้ "
+                                "ใช้แคช/แหล่งสำรองแทน อย่ารันซ้ำถี่ ๆ ให้รอหลายชั่วโมง", resp.status_code,
+                            )
+                            break
+                        resp.raise_for_status()
+                        size = 0
+                        head = b""
+                        with open(part, "wb") as f:
+                            for chunk in resp.iter_content(1 << 20):
+                                head = head or chunk[:4]
+                                f.write(chunk)
+                                size += len(chunk)
+                        expect = resp.headers.get("Content-Length")
+                        if head[:2] not in (b"II", b"MM"):
+                            raise ValueError("ไฟล์ที่ได้ไม่ใช่ GeoTIFF")
+                        if expect and not resp.headers.get("Content-Encoding") and size != int(expect):
+                            raise ValueError(f"โหลดไม่ครบ {size}/{expect} ไบต์")
+                    part.replace(cache_dir / _name(d))
                     n_downloaded += 1
-                except error_perm:
-                    # ไฟล์ยังไม่มีบน FTP (ปกติสำหรับวันล่าสุดที่ pentad ยังไม่ปิดรอบ) -- ข้ามเงียบๆ
-                    if local_path.exists():
-                        local_path.unlink()
-                    n_unavailable += 1
-                    continue
-                except Exception:
-                    logger.exception(
-                        "ดาวน์โหลด CHIRPS Prelim FTP ล้มเหลว (ไม่ใช่ 550/ไม่มีไฟล์): %s", remote_path,
-                    )
-                    if local_path.exists():
-                        local_path.unlink()
-                    n_unavailable += 1
-                    continue
+                except Exception as exc:
+                    n_error += 1
+                    first_error = first_error or f"{url} -> {type(exc).__name__}: {exc}"
+                    if n_error >= 3:  # เซิร์ฟเวอร์/เน็ตมีปัญหา ไม่ต้องรอ timeout ทุกไฟล์
+                        break
+                finally:
+                    part.unlink(missing_ok=True)
 
+    records: list[dict] = []
+    for d in days:
+        local_path = cache_dir / _name(d)
+        if not local_path.exists():
+            continue
+        try:
+            with rasterio.open(local_path) as src:
+                val = next(src.sample([(lon, lat)]))[0]
+            val = float(val)
+            records.append({"date": pd.Timestamp(d), "precipitation": val if val >= 0 else np.nan})
+        except Exception:
+            logger.exception("อ่านไฟล์ CHIRPS Prelim ไม่สำเร็จ: %s -- ลบทิ้งให้รอบหน้าโหลดใหม่", local_path)
             try:
-                with rasterio.open(local_path) as src:
-                    sampled = next(src.sample([(lon, lat)]))
-                    val = sampled[0] if sampled is not None and len(sampled) > 0 else None
-                records.append({
-                    "date": pd.Timestamp(d).normalize(),
-                    "precipitation": float(val) if val is not None else np.nan,
-                })
-            except Exception:
-                logger.exception("อ่านค่าจากไฟล์ CHIRPS Prelim FTP ไม่สำเร็จ: %s -- ข้ามวันนี้", local_path)
-    finally:
-        if ftp is not None:
-            try:
-                ftp.quit()
-            except Exception:
+                local_path.unlink()
+            except OSError:
                 pass
 
+    n_expected = sum(_pentad_published(d, today) for d in days)
     logger.info(
-        "CHIRPS Prelim FTP: ช่วง %s ถึง %s -- ดาวน์โหลดใหม่ %d ไฟล์, ใช้แคชเดิม %d ไฟล์, "
-        "ยังไม่มีบน FTP %d วัน, อ่านค่าได้จริง %d วัน",
-        start_date, end_date, n_downloaded, n_cached, n_unavailable, len(records),
+        "CHIRPS Prelim HTTPS: ช่วง %s ถึง %s -- โหลดใหม่ %d ไฟล์, ยังไม่ออก (404) %d ชุด, error %d, อ่านค่าได้ %d/%d วันที่ควรเผยแพร่แล้ว",
+        start_date, end_date, n_downloaded, n_404, n_error, len(records), n_expected,
     )
+    if first_error:
+        logger.warning("CHIRPS Prelim HTTPS: error แรก: %s", first_error)
 
     if not records:
         return pd.DataFrame(columns=["date", "precipitation"])
@@ -489,7 +524,7 @@ def _fetch_chirps_weekly(
     prelim_collection_id: str = CHIRPS_PRELIM_COLLECTION_ID,
     gee_project: Optional[str] = DEFAULT_GEE_PROJECT,
     gee_fetch_fn: Callable[..., pd.DataFrame] = _fetch_chirps_daily_from_gee,
-    prelim_ftp_fetch_fn: Callable[..., pd.DataFrame] = _fetch_chirps_prelim_from_ftp,
+    prelim_ftp_fetch_fn: Callable[..., pd.DataFrame] = _fetch_chirps_prelim_from_https,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
     ดึงฝนรายวัน 3 ชั้นเรียงลำดับ (แม่นสุดก่อน):
@@ -505,7 +540,7 @@ def _fetch_chirps_weekly(
     gee_fetch_fn: จุด inject สำหรับเทส tier Final/Prelim-community (ค่าเริ่มต้นคือ
     _fetch_chirps_daily_from_gee จริงที่ยิง GEE จริง)
     prelim_ftp_fetch_fn: จุด inject แยกต่างหากสำหรับ tier Prelim FTP (ค่าเริ่มต้นคือ
-    _fetch_chirps_prelim_from_ftp จริงที่ยิง FTP จริง — แยกจาก gee_fetch_fn เพราะไม่ใช่ GEE call)
+    _fetch_chirps_prelim_from_https จริงที่ยิง FTP จริง — แยกจาก gee_fetch_fn เพราะไม่ใช่ GEE call)
     ทั้งสองให้เทสเรียกด้วยฟังก์ชันปลอมที่คืน DataFrame [date, precipitation] โดยไม่ต้องมี
     credentials หรือยิง network จริงเลย
 
@@ -551,12 +586,12 @@ def _fetch_chirps_weekly(
             frames.append(daily_prelim_ftp)
             covered_dates |= set(daily_prelim_ftp["date"])
             logger.info(
-                "CHIRPS Prelim FTP: ดึงได้ %d วัน ในช่วง %s ถึง %s",
+                "CHIRPS Prelim v3: ดึงได้ %d วัน ในช่วง %s ถึง %s",
                 len(daily_prelim_ftp), prelim_ftp_start, end_date,
             )
         except Exception:
             logger.exception(
-                "ดึง CHIRPS Prelim FTP ไม่สำเร็จ ช่วง %s ถึง %s — จะพึ่ง Prelim เดิม (community) "
+                "ดึง CHIRPS Prelim v3 ไม่สำเร็จ ช่วง %s ถึง %s — จะพึ่ง Prelim เดิม (community) "
                 "แทนสำหรับช่วงนี้ (ชั้นถัดไป)",
                 prelim_ftp_start, end_date,
             )
@@ -769,7 +804,7 @@ def get_chirps_feature(
     final_collection_id: str = CHIRPS_FINAL_COLLECTION_ID,
     prelim_collection_id: str = CHIRPS_PRELIM_COLLECTION_ID,
     gee_fetch_fn: Callable[..., pd.DataFrame] = _fetch_chirps_daily_from_gee,
-    prelim_ftp_fetch_fn: Callable[..., pd.DataFrame] = _fetch_chirps_prelim_from_ftp,
+    prelim_ftp_fetch_fn: Callable[..., pd.DataFrame] = _fetch_chirps_prelim_from_https,
 ) -> dict:
     """
     จุดเรียกหลักของโมดูลนี้: โหลดประวัติ P_mm_week หลายปี + ดึง CHIRPS สดล่าสุด (weeks_fresh
