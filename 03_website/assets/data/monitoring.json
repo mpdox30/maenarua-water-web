@@ -10,7 +10,7 @@
       "name_th": "อ่างเก็บน้ำแม่นาเรือ",
       "name_en": "Mae Na Rua Reservoir",
       "spillway_msl": 489.545,
-      "water_level": 489.319,
+      "water_level": 489.318,
       "rainfall_1h": 0.0,
       "temperature": 22.54,
       "humidity": 89.5,
@@ -19,8 +19,8 @@
       "measure_datetime": "2026-12-23T18:10:00",
       "storage_m3": 1559502.0,
       "storage_max_m3": 1626968.0,
-      "capacity_pct": 95.9,
-      "distance_to_spillway_m": -0.226,
+      "capacity_pct": 95.8,
+      "distance_to_spillway_m": -0.227,
       "history": [
         {
           "t": "2026-12-09T19:00:00",
