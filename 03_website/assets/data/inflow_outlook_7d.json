@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:02:24",
+ "generated_at": "2026-12-24T12:02:20",
  "issued_at": "2026-12-24T07:00:00",
  "run_at": "2026-12-24T08:33:18.402340",
  "unit": "m3_per_6h",
@@ -106,37 +106,37 @@
   }
  ],
  "daily": {
-  "as_of_date": "2026-12-23",
+  "as_of_date": "2026-12-24",
   "days": [
    {
     "h": 4,
-    "date": "2026-12-27",
-    "q_day_m3": 981.6,
-    "q_6h_avg_m3": 245.4,
+    "date": "2026-12-28",
+    "q_day_m3": 0.0,
+    "q_6h_avg_m3": 0.0,
     "low_confidence": true,
     "model": "CatBoost"
    },
    {
     "h": 5,
-    "date": "2026-12-28",
-    "q_day_m3": 1230.1,
-    "q_6h_avg_m3": 307.5,
+    "date": "2026-12-29",
+    "q_day_m3": 42.1,
+    "q_6h_avg_m3": 10.5,
     "low_confidence": true,
     "model": "CatBoost"
    },
    {
     "h": 6,
-    "date": "2026-12-29",
-    "q_day_m3": 1636.7,
-    "q_6h_avg_m3": 409.2,
+    "date": "2026-12-30",
+    "q_day_m3": 184.1,
+    "q_6h_avg_m3": 46.0,
     "low_confidence": true,
     "model": "CatBoost"
    },
    {
     "h": 7,
-    "date": "2026-12-30",
-    "q_day_m3": 2121.6,
-    "q_6h_avg_m3": 530.4,
+    "date": "2026-12-31",
+    "q_day_m3": 529.9,
+    "q_6h_avg_m3": 132.5,
     "low_confidence": true,
     "model": "CatBoost"
    }
