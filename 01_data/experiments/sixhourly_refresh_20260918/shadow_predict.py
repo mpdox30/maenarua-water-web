@@ -160,7 +160,80 @@ def load_release_events_from_csv(csv_path):
     return events
 
 
-RELEASE_EVENTS = load_release_events_from_csv(RELEASE_EVENTS_CSV_PATH)
+# 2026-12-24 แก้ -- release_events.csv ไม่ได้ถูกอัปเดตตอนปิดวาล์ว 29 ต.ค./3 พ.ย. 2569 (บัญชีน้ำอ่านจาก Google Sheet
+# จึงถูกต้อง แต่ไฟล์นี้อ่าน CSV) ทำให้ Q_in ทุก 6 ชม. สูงเกินจริง ~3,755 m3 อยู่ราว 8 สัปดาห์ -- จึงอ่าน Google Sheet
+# ชุดเดียวกับบัญชีน้ำ (env RESERVOIR_RELEASE_SHEET_CSV_URL, แท็บ release_log) มาเสริม CSV ทุกครั้งที่รัน:
+#   - เหตุการณ์ที่ CSV ยังไม่ปิด -> ใช้เวลาปิดจาก Sheet ; เหตุการณ์ใหม่ที่ CSV ไม่มี -> เพิ่มเข้าไป
+#   - เหตุการณ์ที่ CSV ปิดแล้วคงเดิม (ประวัติก่อน มิ.ย. 2569 มีเฉพาะใน CSV และตรงกับข้อมูลเทรน)
+#   - Sheet อ่านไม่ได้ -> ใช้สำเนาล่าสุดในเครื่อง -> ถ้าไม่มีอีกใช้ CSV อย่างเดียว
+RELEASE_SHEET_CACHE_PATH = os.path.join(os.path.dirname(RELEASE_EVENTS_CSV_PATH), "release_sheet_cache.csv")
+_RELEASE_COLS = {"event_no", "start_date", "start_time", "end_date", "end_time", "outlet_side", "rate_m3_per_day"}
+
+
+def _read_release_sheet():
+    url = os.environ.get("RESERVOIR_RELEASE_SHEET_CSV_URL")
+    if url:
+        try:
+            resp = requests.get(url, timeout=20)
+            resp.raise_for_status()
+            text = resp.content.decode("utf-8-sig")
+            if not _RELEASE_COLS <= set(csv.DictReader(io.StringIO(text)).fieldnames or []):
+                raise ValueError("หัวคอลัมน์ไม่ตรงกับแท็บ release_log")
+            try:
+                with open(RELEASE_SHEET_CACHE_PATH, "w", newline="", encoding="utf-8") as f:
+                    f.write(text)
+            except OSError:
+                pass
+            return text, "Google Sheet"
+        except Exception as e:  # ไม่พิมพ์รายละเอียด exception เพราะอาจมี URL ของ Sheet ติดมา
+            print(f"[shadow_predict] WARNING: อ่าน release_log จาก Google Sheet ไม่ได้ ({type(e).__name__})")
+    if os.path.exists(RELEASE_SHEET_CACHE_PATH):
+        with open(RELEASE_SHEET_CACHE_PATH, encoding="utf-8-sig", newline="") as f:
+            return f.read(), "สำเนาในเครื่อง"
+    return None, "ไม่มี"
+
+
+def merge_release_sheet(events, text):
+    """events = [(start, end, rate, label)] จาก CSV ; text = CSV ของ Sheet -> คืน list ใหม่ (ไม่แก้ของเดิม)"""
+    def _dt(d, t):
+        d, t = (d or "").strip(), (t or "").strip()
+        return datetime.strptime(f"{d} {t[:5]}", "%Y-%m-%d %H:%M") if d and t else None
+
+    out = list(events)
+    for row in csv.DictReader(io.StringIO(text)):
+        start = _dt(row["start_date"], row["start_time"])
+        if start is None:
+            continue
+        end, side = _dt(row["end_date"], row["end_time"]), row["outlet_side"].strip()
+        match = next((i for i, e in enumerate(out)
+                      if e[3].endswith(f"({side})") and abs(e[0] - start) <= timedelta(days=1)), None)
+        if match is None:
+            out.append((start, end, float(row["rate_m3_per_day"]), f"sheet#{row['event_no']}({side})"))
+        elif out[match][1] is None and end is not None:
+            s, _, rate, label = out[match]
+            out[match] = (s, end, rate, label)
+    return out
+
+
+def load_release_events():
+    events = load_release_events_from_csv(RELEASE_EVENTS_CSV_PATH)
+    text, source = _read_release_sheet()
+    if text:
+        try:
+            events = merge_release_sheet(events, text)
+        except Exception as e:
+            print(f"[shadow_predict] WARNING: แปลง release_log ไม่สำเร็จ ({type(e).__name__}) -- ใช้ release_events.csv อย่างเดียว")
+            source = "ไม่มี"
+    still_open = [f"{label} ตั้งแต่ {start:%Y-%m-%d}" for start, end, _r, label in events if end is None]
+    print(f"[shadow_predict] release events: {len(events)} (เสริมจาก: {source}) เปิดอยู่: {', '.join(still_open) or 'ไม่มี'}")
+    return events
+
+
+try:  # console ที่แสดงภาษาไทยไม่ได้ (เช่น cp1252) ต้องไม่ทำให้โมเดลล้ม
+    sys.stdout.reconfigure(errors="replace")
+except (AttributeError, ValueError):
+    pass
+RELEASE_EVENTS = load_release_events()
 
 PLAUSIBLE_LEVEL_MIN = 487.5
 PLAUSIBLE_LEVEL_MAX = 491.0
