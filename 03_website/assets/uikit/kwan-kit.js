@@ -166,7 +166,7 @@ window.drawChart = function (d) { start(d); };
 
 /* ---------- heatmap น้ำล้นตลิ่ง รายลำน้ำ × รายวัน (แทนที่ drawHeat) ---------- */
 var origHeat = window.drawHeat;
-var TIER = function (v) { return v > 0.2 ? { n: 'วิกฤต', c: [224, 82, 82] } : v > 0.05 ? { n: 'เตือน', c: [224, 118, 63] } : v > 0.001 ? { n: 'เฝ้าระวัง', c: [224, 169, 79] } : null; };
+var TIER = function (v) { return v > 0.2 ? { n: 'เฝ้าระวังสูง', c: [224, 82, 82] } : v > 0.05 ? { n: 'เฝ้าระวัง', c: [224, 118, 63] } : v > 0.001 ? { n: 'ติดตาม', c: [224, 169, 79] } : null; };
 window.drawHeat = function (d) {
   var box = document.getElementById('heatContainer'); if (!box) return;
   if (!d.overflow_forecast || !d.overflow_forecast.length) { if (origHeat) origHeat(d); return; }
@@ -178,7 +178,7 @@ window.drawHeat = function (d) {
   var h = '<div class="uk-heat"><div class="hh">' +
     '<div class="hs"><span>น้ำล้นรวมทุกลำน้ำ 7 วัน</span><b class="num">' + fmt(total) + '<small> ล้าน ลบ.ม.</small></b><em>≈ ' + m3(total) + ' ลบ.ม.</em></div>' +
     '<div class="hs"><span>วัน/ลำน้ำที่ล้นสูงสุด</span><b class="num">' + fmt(peak.v) + '<small> ล้าน ลบ.ม./วัน</small></b><em>' + peak.name + ' · ' + thd(peak.date) + (pt ? ' · ระดับ' + pt.n : '') + '</em></div>' +
-    '<div class="hl"><span class="lg"><i style="--c:224,169,79"></i>เฝ้าระวัง &gt;0.001</span><span class="lg"><i style="--c:224,118,63"></i>เตือน &gt;0.05</span><span class="lg"><i style="--c:224,82,82"></i>วิกฤต &gt;0.2</span><span class="lg dim">ล้านลบ.ม./วัน · ความสูงของน้ำในช่อง = ปริมาณ</span></div></div>' +
+    '<div class="hl"><span class="lg"><i style="--c:224,169,79"></i>ติดตาม &gt;0.001</span><span class="lg"><i style="--c:224,118,63"></i>เฝ้าระวัง &gt;0.05</span><span class="lg"><i style="--c:224,82,82"></i>เฝ้าระวังระดับสูง &gt;0.2</span><span class="lg dim">ล้านลบ.ม./วัน · ความสูงของน้ำในช่อง = ปริมาณ</span></div></div>' +
     '<div class="hg" style="--n:' + days.length + '"><div class="hr head"><span></span>' + days.map(function (dd) { return '<span>' + thd(dd) + '</span>'; }).join('') + '<span>รวม 7 วัน</span></div>';
   rows.forEach(function (r, ri) {
     h += '<div class="hr"><span class="rn">' + r.name + '</span>';

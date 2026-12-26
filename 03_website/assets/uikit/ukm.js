@@ -194,7 +194,7 @@ function setCap(pct, instant) {
 const capMax = () => ST === R2 ? CAP : (ST.storage_max_m3 || 1);
 function liveReadout(instant) {
   if (ST.isKwan) {
-    const k = D.kwan, c3 = k.change_3d, fl = { critical: 'วิกฤต', warning: 'เฝ้าระวัง', normal: 'ปกติ' }[k.flag] || k.flag;
+    const k = D.kwan, c3 = k.change_3d, fl = { critical: 'เฝ้าระวังระดับสูง', warning: 'เฝ้าระวัง', watch: 'ติดตาม', normal: 'ปกติ' }[k.flag] || k.flag;
     setLevel(ST.water_level, { instant, rain: false, name: `${ST.name_th} · ตลิ่ง ${k.bank.toFixed(3)} ม.`,
       trend: `3 วันที่ผ่านมา ${c3 > 0.004 ? 'ระดับขึ้น' : c3 < -0.004 ? 'ระดับลด' : 'ทรงตัว'} ${sgn(c3)} ม.`,
       note: `สถานะรวม <b>${fl}</b> · ตลิ่งฝั่งร้องไห้ ${k.bank_ronghai.toFixed(3)} ม. · ข้อมูล ${k.generated_at}` });
