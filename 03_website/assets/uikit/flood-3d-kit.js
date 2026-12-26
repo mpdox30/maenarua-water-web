@@ -8,7 +8,7 @@
 var host = document.getElementById('riskMap3D'); if (!host) return;
 var ORD = ['normal', 'watch', 'warning', 'critical'];
 var HEX = { normal: '#2a9d8f', watch: '#e0a94f', warning: '#e0763f', critical: '#e05252' };
-var TH = { normal: 'ปกติ', watch: 'เฝ้าระวัง', warning: 'เตือนภัย', critical: 'วิกฤต' };
+var TH = { normal: 'ปกติ', watch: 'ติดตาม', warning: 'เฝ้าระวัง', critical: 'เฝ้าระวังระดับสูง' };
 var SHOW = ['Mae_Main1', 'Mae_Main2', 'RongHai', 'CAT_KU3'], BANKED = ['Mae_Main1', 'RongHai'];
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 var tierMcm = function (v) { return v > 0.2 ? 'critical' : v > 0.05 ? 'warning' : v > 0.001 ? 'watch' : 'normal'; };
@@ -95,7 +95,7 @@ function focus(n, tour, i, total) {
   info.innerHTML = (tour ? '<small>จุดที่ ' + (i + 1) + '/' + total + '</small>' : '') + '<b style="color:' + HEX[s.tier] + '">' + esc(n.name) + '</b><br>' + TH[s.tier] + (s.tx ? ' · ' + esc(s.tx) : '');
   info.classList.add('show');
 }
-function stopTour() { if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; } panel.querySelector('.tour').textContent = '▶ พาชมจุดวิกฤต'; panel.querySelector('.tour').classList.remove('on'); }
+function stopTour() { if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; } panel.querySelector('.tour').textContent = '▶ พาชมจุดเฝ้าระวัง'; panel.querySelector('.tour').classList.remove('on'); }
 function tour() {
   var b = panel.querySelector('.tour'); if (tourTimer) { stopTour(); return; }
   b.textContent = '■ หยุดทัวร์'; b.classList.add('on'); var list = ranked(), i = 0;
@@ -304,7 +304,7 @@ function start() {
   build();
   N.forEach(makeTube);
   panel = document.createElement('div'); panel.className = 'f3-panel';
-  panel.innerHTML = '<button type="button" class="f3-pt">☰ เมนูแผนที่</button><button type="button" class="tour">▶ พาชมจุดวิกฤต</button><button type="button" class="dp on">ชั้นความลึกน้ำท่วม: เปิด</button><div class="f3-dl"><div class="dn"></div><div class="db"></div><div class="ds"><span>0</span><span class="dm"></span><span class="dx"></span></div></div><button type="button" class="fl">น้ำฝนไหลไปไหน (คลิกแผนที่)</button><button type="button" class="fun">โหมดสนุก: ปิด</button><select class="f3-vs" aria-label="เลือกหมู่บ้าน"><option value="">บินไปหมู่บ้าน…</option></select><div class="f3-ab"><button type="button" class="sh">🔗 คัดลอกลิงก์มุมมอง</button><button type="button" class="sv">📷 บันทึกภาพ</button><button type="button" class="pr">🖨 พิมพ์หน้านี้</button></div><div class="f3-info"></div><div class="f3-key"><i></i>หลอดแก้ว = ระดับน้ำเทียบตลิ่ง · เส้นแดง = ตลิ่ง · น้ำทะลุหลอด = ล้นตลิ่ง · วงกลม = อ่างเก็บน้ำ (% ความจุ)</div>';
+  panel.innerHTML = '<button type="button" class="f3-pt">☰ เมนูแผนที่</button><button type="button" class="tour">▶ พาชมจุดเฝ้าระวัง</button><button type="button" class="dp on">ชั้นความลึกน้ำท่วม: เปิด</button><div class="f3-dl"><div class="dn"></div><div class="db"></div><div class="ds"><span>0</span><span class="dm"></span><span class="dx"></span></div></div><button type="button" class="fl">น้ำฝนไหลไปไหน (คลิกแผนที่)</button><button type="button" class="fun">โหมดสนุก: ปิด</button><select class="f3-vs" aria-label="เลือกหมู่บ้าน"><option value="">บินไปหมู่บ้าน…</option></select><div class="f3-ab"><button type="button" class="sh">🔗 คัดลอกลิงก์มุมมอง</button><button type="button" class="sv">📷 บันทึกภาพ</button><button type="button" class="pr">🖨 พิมพ์หน้านี้</button></div><div class="f3-info"></div><div class="f3-key"><i></i>หลอดแก้ว = ระดับน้ำเทียบตลิ่ง · เส้นแดง = ตลิ่ง · น้ำทะลุหลอด = ล้นตลิ่ง · วงกลม = อ่างเก็บน้ำ (% ความจุ)</div>';
   info = panel.querySelector('.f3-info');
   bar = document.createElement('div'); bar.className = 'f3-time';
   bar.innerHTML = '<button type="button" class="pl">▶</button><div class="sl"><input type="range" min="-7" max="7" step="1" value="0"><div class="tk"><span>ย้อนหลัง 7 วัน</span><span>ล่าสุด</span><span>พยากรณ์ 7 วัน</span></div></div><span class="lab"></span>';

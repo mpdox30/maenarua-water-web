@@ -11,7 +11,7 @@ var M = null;
 L.Map.addInitHook(function () { if (this.getContainer && this.getContainer().id === 'riskMap') M = this; });
 
 var HEX = { normal: '#2a9d8f', watch: '#e0a94f', warning: '#e0763f', critical: '#e05252' };
-var TH = { normal: 'ปกติ', watch: 'เฝ้าระวัง', warning: 'เตือนภัย', critical: 'วิกฤต' };
+var TH = { normal: 'ปกติ', watch: 'ติดตาม', warning: 'เฝ้าระวัง', critical: 'เฝ้าระวังระดับสูง' };
 var ORD = ['normal', 'watch', 'warning', 'critical'];
 var HIDE = ['Mae_Branch1', 'So_HuaiCho', 'RongLaeng', 'ChamTum', 'HuayTham', 'RongPao'];
 var BANKED = ['Mae_Main1', 'RongHai'];
@@ -92,7 +92,7 @@ function buildPanel() {
       var d = L.DomUtil.create('div', 'ffm-panel'); panel = d;
       d.innerHTML = '<button type="button" class="ph">⚠ ลำดับความเสี่ยง <i>▾</i></button><div class="pb"><div class="ffd"><button type="button" class="ffp-play" title="เล่น">▶</button><button type="button" data-d="0" class="on">รวม</button>' +
         dates.map(function (_, i) { return '<button type="button" data-d="' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
-        '<div class="ffu"></div><div class="ffl"></div><div class="ffg"><span><i style="background:' + HEX.normal + '"></i>ปกติ</span><span><i style="background:' + HEX.watch + '"></i>เฝ้าระวัง</span><span><i style="background:' + HEX.warning + '"></i>เตือนภัย</span><span><i style="background:' + HEX.critical + '"></i>วิกฤต</span></div><div class="ffv"><select id="ffVil"><option value="">ย่านของฉัน: เลือกหมู่บ้าน…</option></select><div class="vi" id="ffVi"></div></div></div>';
+        '<div class="ffu"></div><div class="ffl"></div><div class="ffg"><span><i style="background:' + HEX.normal + '"></i>ปกติ</span><span><i style="background:' + HEX.watch + '"></i>ติดตาม</span><span><i style="background:' + HEX.warning + '"></i>เฝ้าระวัง</span><span><i style="background:' + HEX.critical + '"></i>เฝ้าระวังระดับสูง</span></div><div class="ffv"><select id="ffVil"><option value="">ย่านของฉัน: เลือกหมู่บ้าน…</option></select><div class="vi" id="ffVi"></div></div></div>';
       L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
       d.querySelector('.ph').addEventListener('click', function () { d.classList.toggle('shut'); });
       d.querySelector('.ffd').addEventListener('click', function (e) {

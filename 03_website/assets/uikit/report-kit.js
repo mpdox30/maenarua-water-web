@@ -19,7 +19,7 @@
   var LV = ['normal', 'watch', 'warning', 'critical'];
   var HEX = { normal: '#2a9d8f', watch: '#e0a94f', warning: '#e0763f', critical: '#e05252' };            // เจ้าหน้าที่: ชื่อ/สีเดียวกับเว็บ
   var VHEX = { normal: '#35c2a8', watch: '#f0c24b', warning: '#f39a3d', critical: '#f27b4a' };              // ประชาชน: โทนอุ่น ไม่ใช้แดงเข้ม
-  function lvName(l) { return { normal: T('ปกติ', 'Normal'), watch: T('เฝ้าระวัง', 'Watch'), warning: T('เตือนภัย', 'Warning'), critical: T('เตือนภัยระดับสูง', 'High warning') }[l]; }
+  function lvName(l) { return { normal: T('ปกติ', 'Normal'), watch: T('ติดตาม', 'Monitor'), warning: T('เฝ้าระวัง', 'Watch'), critical: T('เฝ้าระวังระดับสูง', 'High watch') }[l]; }
   function vName(l) { return { normal: T('ปกติ', 'Normal'), watch: T('เฝ้าระวัง', 'Watch'), warning: T('เฝ้าระวังใกล้ชิด', 'Stay alert'), critical: T('เตรียมความพร้อม', 'Be prepared') }[l]; }
   function vLevel(d) { return d >= .5 ? 'critical' : d >= .1 ? 'warning' : d >= .01 ? 'watch' : 'normal'; }   // เกณฑ์ความลึกน้ำท่วมอาคาร (เหมือนแผนที่ 3 มิติ)
   function fillWord(p) { return p >= 100 ? T('เต็มอ่าง', 'Full') : p >= 80 ? T('ค่อนข้างเต็ม', 'Nearly full') : p >= 50 ? T('ปานกลาง', 'Moderate') : p >= 25 ? T('ค่อนข้างน้อย', 'Low') : T('น้อย', 'Very low'); }
@@ -304,7 +304,7 @@
 
   var PCSS = '#uk-rp{display:none}@media print{@page{size:A4;margin:9mm}body>*:not(#uk-rp){display:none!important}html,body{background:#fff!important}' +
     '#uk-rp{display:block!important;color:#17313a;background:#fff;font:10.5px/1.45 ' + FONT + ';-webkit-print-color-adjust:exact;print-color-adjust:exact}#uk-rp .pg{break-after:page}#uk-rp .pg:last-child{break-after:auto}' +
-    '#uk-rp header{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#0d2a34,#12846f);color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:8px}#uk-rp h1{font-size:19px;margin:0}#uk-rp header p{margin:2px 0 0;color:#cfeee8;font-size:10.5px}' +
+    '#uk-rp header{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#0d2a34,#12846f);color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:8px}#uk-rp h1{font-size:19px;margin:0;color:#fff}#uk-rp header p{margin:2px 0 0;color:#cfeee8;font-size:10.5px}' +
     '#uk-rp .lv{font-weight:700;font-size:17px;padding:6px 18px;border-radius:999px;text-align:center;line-height:1.15}#uk-rp .lv small{display:block;font-size:8.5px;font-weight:500;opacity:.9}' +
     '#uk-rp .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px}#uk-rp .kpi{border:1px solid #d8e6e3;border-top:3px solid #12846f;border-radius:9px;padding:6px 9px;background:#fbfdfd}#uk-rp .kpi small{display:block;color:#5b7571;font-size:9px}#uk-rp .kpi b{display:block;font-size:19px;line-height:1.2;color:#0d2a34}#uk-rp .kpi b u{font-size:9.5px;font-weight:500;text-decoration:none;color:#5b7571}#uk-rp .kpi span{font-size:8.8px;color:#6b7f7c}' +
     '#uk-rp section{margin:0 0 9px;border:1px solid #d8e6e3;border-radius:10px;padding:8px 10px;break-inside:avoid;background:#fff}#uk-rp h2{font-size:12.5px;margin:0 0 6px;color:#0d2a34;display:flex;align-items:center;gap:7px}#uk-rp h2 i{font-style:normal;background:#12846f;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px}#uk-rp h3{font-size:10.5px;margin:0 0 4px;color:#12846f}' +
