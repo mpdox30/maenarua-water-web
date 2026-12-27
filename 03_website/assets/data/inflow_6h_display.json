@@ -1,6 +1,6 @@
 {
-  "computed_at": "2026-12-27T14:17:21.878986",
-  "reference_now": "2026-12-27T14:17:08.294685",
+  "computed_at": "2026-12-27T14:32:20.516200",
+  "reference_now": "2026-12-27T14:32:08.336064",
   "target_reservoir": "อ่างเก็บน้ำแม่นาเรือ (Mae Na Rua Reservoir)",
   "method": "display-only water-balance estimate ที่ resolution 6 ชม. (สไลด์ทีละ 1 ชม. ย้อนหลัง 84 ชม.) reuse สูตร/ค่าคงที่ตรงจาก reservoir_water_balance.py (rating curve, spillway weir, evap/infiltration รายเดือน หาร 4) -- ไม่ใช่ค่าที่โมเดล พยากรณ์ CatBoost ใช้ ใช้แสดงผลเสริมบนเว็บเท่านั้น (ดู docstring หัวไฟล์ script นี้)",
   "lookback_hours": 84,
