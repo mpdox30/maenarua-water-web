@@ -7143,7 +7143,7 @@
       "name_th": "อ่างเก็บน้ำวิทยาลัยเกษตร",
       "name_en": "Phayao C.A.T. Reservoir",
       "spillway_msl": 457.174,
-      "water_level": 455.677,
+      "water_level": 455.676,
       "rainfall_1h": 0.0,
       "temperature": 27.37,
       "humidity": 54.77,
@@ -7153,7 +7153,7 @@
       "storage_m3": 273763.3,
       "storage_max_m3": 353699.6,
       "capacity_pct": 77.4,
-      "distance_to_spillway_m": -1.497,
+      "distance_to_spillway_m": -1.498,
       "history": [
         {
           "t": "2026-12-13T14:00:00",
