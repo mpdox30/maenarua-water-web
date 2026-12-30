@@ -8146,6 +8146,15 @@
    "CAT": 0.0,
    "ChamTum": 0.0,
    "total": 0.0
+  },
+  {
+   "date": "2026-12-30",
+   "MaeNaRua": 0.00061,
+   "HuayTham": 0.0001,
+   "So": 1e-05,
+   "CAT": 0.0,
+   "ChamTum": 5e-05,
+   "total": 0.00077
   }
  ],
  "weekly": [
@@ -9321,12 +9330,12 @@
   },
   {
    "date": "2027-01-03",
-   "MaeNaRua": 0.0006,
-   "HuayTham": 0.0001,
+   "MaeNaRua": 0.0012,
+   "HuayTham": 0.0002,
    "So": 0.0,
    "CAT": 0.0,
-   "ChamTum": 0.0,
-   "total": 0.0008
+   "ChamTum": 0.0001,
+   "total": 0.0015
   }
  ],
  "monthly": [
@@ -9593,7 +9602,7 @@
   },
   {
    "date": "2026-12",
-   "MaeNaRua": 0.029,
+   "MaeNaRua": 0.03,
    "HuayTham": 0.007,
    "So": 0.005,
    "CAT": 0.003,
