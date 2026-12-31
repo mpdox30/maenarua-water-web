@@ -1,20 +1,13 @@
 {
- "host": "colab",
- "finished_bkk": "2026-12-30T10:53:03+07:00",
- "complete": true,
+ "host": "laptop",
+ "finished_bkk": "2026-12-31T09:38:06+07:00",
+ "complete": false,
  "steps": {
-  "wmb_daily_refresh": "ok",
-  "monitoring_builder": "ok",
-  "inflow_6h_display": "ok",
-  "forecast_accuracy_logger": "ok",
-  "reservoir_orchestration": "ok",
-  "ledger_recompute": "ok",
-  "ledger_json": "ok",
-  "shadow_predict_6h": "ok",
-  "inflow_outlook_7d": "ok",
-  "buildings_flood_risk": "ok",
-  "candidate_imerg_fetch": "ok",
-  "candidate_shadow": "ok"
+  "wmb_daily_refresh": "fail",
+  "flood_daily_update": "ok",
+  "data_pipeline": "ok",
+  "reservoir_ledger": "ok",
+  "sar": "ok"
  },
  "last_complete_bkk": "2026-12-30T10:53:03+07:00",
  "last_complete_host": "colab"
