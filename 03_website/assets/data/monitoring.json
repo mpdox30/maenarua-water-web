@@ -14240,7 +14240,7 @@
       "name_th": "อ่างเก็บน้ำห้วยถ้ำ",
       "name_en": "Huai Tham Reservoir",
       "spillway_msl": 478.562,
-      "water_level": 478.46,
+      "water_level": 478.45,
       "rainfall_1h": 0.0,
       "temperature": 19.9,
       "humidity": 76.7,
@@ -14249,8 +14249,8 @@
       "measure_datetime": "2026-12-31T08:30:00",
       "storage_m3": 588510.7,
       "storage_max_m3": 599690.3,
-      "capacity_pct": 98.1,
-      "distance_to_spillway_m": -0.102,
+      "capacity_pct": 98.0,
+      "distance_to_spillway_m": -0.112,
       "history": [
         {
           "t": "2026-12-17T09:00:00",
@@ -21365,7 +21365,7 @@
       "name_th": "อ่างเก็บน้ำห้วยโซ้",
       "name_en": "Huai So Reservoir",
       "spillway_msl": 508.796,
-      "water_level": 508.096,
+      "water_level": 508.113,
       "rainfall_1h": 0.0,
       "temperature": 18.55,
       "humidity": 100.0,
@@ -21374,8 +21374,8 @@
       "measure_datetime": "2026-12-31T08:40:00",
       "storage_m3": 122304.1,
       "storage_max_m3": 147581.1,
-      "capacity_pct": 82.9,
-      "distance_to_spillway_m": -0.7,
+      "capacity_pct": 83.3,
+      "distance_to_spillway_m": -0.683,
       "history": [
         {
           "t": "2026-12-17T09:00:00",
