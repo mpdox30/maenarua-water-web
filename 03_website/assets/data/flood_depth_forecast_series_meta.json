@@ -1,48 +1,48 @@
 {
  "vmax_m": 0.002,
- "raw_max_m": 0.0008,
- "generated_at": "2026-12-31",
+ "raw_max_m": 0.00078,
+ "generated_at": "2027-01-01",
  "days": [
   {
    "day": 1,
-   "date": "2027-01-01",
-   "max_depth_m": 0.0008,
-   "wet_px": 142546
-  },
-  {
-   "day": 2,
    "date": "2027-01-02",
    "max_depth_m": 0.00078,
    "wet_px": 142546
   },
   {
-   "day": 3,
+   "day": 2,
    "date": "2027-01-03",
    "max_depth_m": 0.00074,
    "wet_px": 142546
   },
   {
-   "day": 4,
+   "day": 3,
    "date": "2027-01-04",
    "max_depth_m": 0.00072,
    "wet_px": 142546
   },
   {
-   "day": 5,
+   "day": 4,
    "date": "2027-01-05",
    "max_depth_m": 0.0007,
    "wet_px": 142546
   },
   {
-   "day": 6,
+   "day": 5,
    "date": "2027-01-06",
    "max_depth_m": 0.00067,
    "wet_px": 142546
   },
   {
-   "day": 7,
+   "day": 6,
    "date": "2027-01-07",
    "max_depth_m": 0.00065,
+   "wet_px": 142546
+  },
+  {
+   "day": 7,
+   "date": "2027-01-08",
+   "max_depth_m": 0.00063,
    "wet_px": 142546
   }
  ]
