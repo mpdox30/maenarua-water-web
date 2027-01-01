@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T02:37:15.846756+00:00",
+ "generated_at": "2027-01-01T02:54:29.852155+00:00",
  "unit_note": "Water Level = MSL (m); Volume/Inflow/O/Spill/Runoff/Evap/Infiltration/DeltaS = m3 (ยกเว้น rain_24h_mm = mm)",
  "source_note": "ดึงจาก D:\\WMB_Phayao\\01_raw_data\\Reservoirs\\บัญชีน้ำ\\<year>_<Month>_MNR.xlsx ('ฉบับสูตรสปิลเวย์แก้ไข' -- เขียนโดย recompute_corrected_ledger.py, ไม่ใช่ไฟล์ทางการ production) ด้วย build_water_ledger_json.py",
  "formula_note": "Spill คำนวณด้วย critical-flow + Manning friction model (n=0.017) แทนสูตร Q=1.82*L*H^1.5 เดิม -- ใช้เฉพาะหน้า water-balance.html เท่านั้น ไม่กระทบไฟล์ทางการ/โมเดล ML ใน production ดูคอลัมน์ note ต่อแถวว่าวันนั้นคำนวณด้วยสูตรใหม่จริง หรือ fallback ใช้ค่าเดิม",
@@ -22,7 +22,8 @@
   "2026-09",
   "2026-10",
   "2026-11",
-  "2026-12"
+  "2026-12",
+  "2027-01"
  ],
  "rows": [
   {
@@ -9425,6 +9426,23 @@
    "year": 2026,
    "month": 12,
    "date": "2026-12-31"
+  },
+  {
+   "day": 1,
+   "water_level_m": 489.26,
+   "water_volume_m3": 1542086.3609643,
+   "inflow_m3": 984.5996990096363,
+   "outlet_release_m3": 0,
+   "spill_m3": 0,
+   "rain_24h_mm": 0,
+   "runoff_m3": 0,
+   "evap_m3": 685.9313815625363,
+   "infiltration_m3": 298.6683174471,
+   "delta_s_m3": 0,
+   "note": "critical-flow + Manning friction (n=0.017)",
+   "year": 2027,
+   "month": 1,
+   "date": "2027-01-01"
   }
  ]
 }
