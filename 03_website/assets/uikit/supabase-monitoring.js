@@ -20,6 +20,7 @@
   var MAX_AGE_H = 3;      // ข้อมูลเก่ากว่านี้ถือว่าไม่สด -> fallback
   var TIMEOUT_MS = 8000;
   var SHARE_MS = 60000;
+  var RETRIES = 2, RETRY_WAIT_MS = 700;
 
   var CADENCE = [
     { source: 'สถานีโทรมาตร (อากาศ/ระดับน้ำ)', frequency: 'ทุก 10 นาที',
@@ -43,14 +44,14 @@
     return isNaN(t) ? Infinity : (Date.now() - t) / 36e5;
   }
 
-  function fromSupabase(levelDays, rainDays) {
+  function callOnce(levelDays, rainDays) {
     var body = JSON.stringify({ p_level_days: levelDays || 14, p_rain_days: rainDays || 60 });
     return withTimeout(origFetch(URL_ + '/rest/v1/rpc/get_monitoring_snapshot', {
       method: 'POST',
       headers: { 'apikey': KEY_, 'Content-Type': 'application/json' },
       body: body, cache: 'no-store'
     }), TIMEOUT_MS).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      if (!r.ok) { var e = new Error('HTTP ' + r.status); e.retry = r.status >= 500; throw e; }
       return r.json();
     }).then(function (j) {
       if (!j || !j.stations || !j.stations.length) throw new Error('no stations');
@@ -59,6 +60,19 @@
       j.__source = 'supabase';
       return j;
     });
+  }
+
+  /* 2027-01-02: ครั้งแรกหลังฐานข้อมูลว่างนาน ต้องอ่านจากดิสก์ จึงอาจเกินเพดาน 3 วินาทีของ Supabase (HTTP 500)
+     ครั้งถัดไปข้อมูลอยู่ในหน่วยความจำแล้ว (~0.6 วินาที) -> ลองใหม่ก่อน ค่อยถอยไปใช้ monitoring.json */
+  function fromSupabase(levelDays, rainDays) {
+    var left = RETRIES;
+    function attempt() {
+      return callOnce(levelDays, rainDays).catch(function (e) {
+        if (left-- <= 0 || !(e && (e.retry || e instanceof TypeError))) throw e;   // TypeError = เครือข่ายสะดุด ; timeout/stale ไม่ลองซ้ำ
+        return new Promise(function (res) { setTimeout(res, RETRY_WAIT_MS); }).then(attempt);
+      });
+    }
+    return attempt();
   }
 
   function fromJson(url) {
